@@ -101,9 +101,20 @@ namespace ComputeShaderTutorial
             });
         }
 
+        // 缓冲区示例可在预览位置显示表格或图形。保留 RectTransform 作为容器。
+        public RectTransform ShowBoard(string title, string info)
+        {
+            image.enabled = false;
+            left.gameObject.SetActive(false);
+            caption.text = title;
+            details.text = info;
+            return image.rectTransform;
+        }
+
         // 可选的左半幅原图只影响预览。右半幅仍然对应输出的相同坐标。
         public void Show(Texture texture, string title, string info, Texture reference = null, Rect? uv = null)
         {
+            image.enabled = true;
             image.texture = texture;
             image.uvRect = uv ?? new Rect(0, 0, 1, 1);
             float aspect = texture.width * image.uvRect.width / (texture.height * image.uvRect.height);

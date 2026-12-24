@@ -2,7 +2,7 @@
 
 第一次学 Compute Shader，先试着回答一个问题。**点击一次按钮后，谁给一张 512 × 512 纹理上的每个像素换了颜色？**
 
-[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
+[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
 
 ## 先运行，再读源码
 
@@ -13,7 +13,9 @@
 
 ## 可运行章节
 
-第一篇 01–08 章已完成。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。学完第 02 章后，可以从[第 03 章的最后一列像素](Docs/01-Basics/03-线程与线程组.md)继续。
+前两篇 01–16 章已完成。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
+
+### 第一篇　Compute Shader 入门
 
 | 章节 | 动手做什么 | 场景 | 核心源码 |
 | --- | --- | --- | --- |
@@ -27,5 +29,22 @@
 | [08　阶段实践 · 图像处理器](Docs/01-Basics/08-高斯模糊图像处理器.md) | 分两次完成高斯模糊，比较复制边缘和补黑 | [Chapter08.unity](Assets/ComputeShaderTutorial/01-Basics/Chapter08/Chapter08.unity) | [C#](Assets/ComputeShaderTutorial/01-Basics/Chapter08/GaussianLab.cs) · [HLSL](Assets/ComputeShaderTutorial/01-Basics/Chapter08/GaussianLab.compute) |
 
 第一篇要求图形设备支持计算着色器和可随机写入的 `ARGBFloat` 纹理。第 06–08 章还用到 `RGBAFloat` 输入图，由[测试图脚本](Assets/ComputeShaderTutorial/Common/TestPattern.cs)在运行时生成。若运行异常，先看 Game 窗口提示和 Console，再按正文中的排查表定位。
+
+### 第二篇　GPU 数据管理
+
+第 09–11 章从一个数组下标读到一条记录的字节布局，第 12–14 章练习申请、回读和筛选。第 15、16 章分别通过网格和生命游戏判断能否原地更新数据。
+
+| 章节 | 动手做什么 | 场景 | 核心源码 |
+| --- | --- | --- | --- |
+| [09　初识 ComputeBuffer](Docs/02-Buffer/09-初识ComputeBuffer.md) | 让 GPU 做数组加法，逐项核对 CPU 结果 | [Chapter09.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter09/Chapter09.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter09/ArraySum.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter09/ArraySum.compute) |
+| [10　StructuredBuffer 与 RWStructuredBuffer](Docs/02-Buffer/10-只读与可写缓冲区.md) | 批量移动 20 个物体，检查只读输入 | [Chapter10.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter10/Chapter10.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter10/MotionLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter10/MotionLab.compute) |
+| [11　C# 与 HLSL 内存布局](Docs/02-Buffer/11-CSharp与HLSL内存布局.md) | 查看字段在字节中的位置，拦截错位的布局 | [Chapter11.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter11/Chapter11.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter11/LayoutLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter11/LayoutLab.compute) |
+| [12　GPU 资源生命周期](Docs/02-Buffer/12-GPU资源生命周期.md) | 反复扩容、复用与释放，核对资源计数 | [Chapter12.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter12/Chapter12.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter12/LifetimeLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter12/LifetimeLab.compute) |
+| [13　同步与异步回读](Docs/02-Buffer/13-同步与异步回读.md) | 比较调用时间和数据到达时的帧差 | [Chapter13.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter13/Chapter13.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter13/ReadbackLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter13/ReadbackLab.compute) |
+| [14　Append 与 Consume](Docs/02-Buffer/14-Append与Consume.md) | 按阈值筛选，取一个或取全部，观察计数器 | [Chapter14.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter14/Chapter14.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter14/FilterStack.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter14/FilterStack.compute) |
+| [15　GraphicsBuffer 与原始数据访问](Docs/02-Buffer/15-GraphicsBuffer与原始数据访问.md) | 用字节地址改写网格顶点，观察波形 | [Chapter15.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/Chapter15.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/MeshWave.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/MeshWave.compute) |
+| [16　Ping-Pong 双缓冲](Docs/02-Buffer/16-Ping-Pong双缓冲.md) | 单步推进生命游戏，对照当前代与上一代 | [Chapter16.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/Chapter16.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.compute) |
+
+第 13 章在不支持异步回读的设备上仍可试用同步路径。第 15 章还使用[网格预览着色器](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/WavePreview.shader)。第 16 章需支持 `ARGBFloat` 随机写入。各章文末记录了实际验证范围。
 
 后续章节按[教学计划](Docs/StudyPlan.md)更新。原有 `SampleScene` 与构建场景列表保留，教学场景请从上面的入口单独打开。

@@ -1,0 +1,14 @@
+#pragma kernel Add
+
+StructuredBuffer<int> _A;
+StructuredBuffer<int> _B;
+RWStructuredBuffer<int> _Sum;
+int _Count;
+
+[numthreads(8, 1, 1)]
+void Add(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    _Sum[i] = _A[i] + _B[i];
+}

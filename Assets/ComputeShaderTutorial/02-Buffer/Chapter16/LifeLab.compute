@@ -1,0 +1,63 @@
+#pragma kernel Seed
+#pragma kernel Step
+
+Texture2D<float4> _Current;
+RWTexture2D<float4> _Next;
+int _Pattern, _Wrap;
+
+// 红通道精确表示 0 或 1，其余通道用于直接预览。
+float4 Paint(bool alive)
+{
+    return alive ? float4(1, 0.52, 0.095, 1) : float4(0, 0.026, 0.075, 1);
+}
+
+bool Arm(int x, int y)
+{
+    return (x == 1 || x == 6) && y >= 2 && y <= 4;
+}
+
+[numthreads(8, 8, 1)]
+void Seed(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _Next.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    int2 p = int2(id.xy) - int2(w / 2u, h / 2u);
+    int2 d = abs(p);
+    bool live = Arm(d.x, d.y) || Arm(d.y, d.x);
+    if (_Pattern == 1) live = p.y == 0 && d.x <= 1;
+    if (_Pattern == 2) live = all(p >= 0) && all(p < 2);
+    if (_Pattern == 3)
+    {
+        // 故意贴近右边界，以便观察边界规则。
+        int2 q = int2(id.xy) - int2((int)w - 3, (int)(h / 2u));
+        live = (q.y == 0 && q.x >= 0) || (q.y == 1 && q.x == 2) || (q.y == 2 && q.x == 1);
+    }
+    _Next[id.xy] = Paint(live);
+}
+
+int ReadCell(int2 p, int2 size)
+{
+    // 偏移最多一格，先加尺寸确保非负，再用无符号整数取余。
+    if (_Wrap != 0) p = int2(uint2(p + size) % uint2(size));
+    else if (any(p < 0) || any(p >= size)) return 0;
+    return (int)_Current.Load(int3(p, 0)).r;
+}
+
+[numthreads(8, 8, 1)]
+void Step(uint3 id : SV_DispatchThreadID)
+{
+    uint w, h;
+    _Next.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+    int2 p = int2(id.xy), size = int2(w, h);
+    int neighbors = 0;
+    for (int y = -1; y <= 1; y++)
+    for (int x = -1; x <= 1; x++)
+    {
+        if (x == 0 && y == 0) continue;
+        neighbors += ReadCell(p + int2(x, y), size);
+    }
+    bool alive = ReadCell(p, size) != 0;
+    _Next[p] = Paint(neighbors == 3 || (alive && neighbors == 2));
+}

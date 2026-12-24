@@ -1,0 +1,19 @@
+#pragma kernel Inspect
+
+struct Item
+{
+    float4 position;
+    float4 velocity;
+};
+
+StructuredBuffer<Item> _Items;
+RWStructuredBuffer<float4> _Result;
+int _Count;
+
+[numthreads(8, 1, 1)]
+void Inspect(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    Item item = _Items[id.x];
+    _Result[id.x] = item.position + item.velocity;
+}

@@ -1,0 +1,23 @@
+#pragma kernel Filter
+#pragma kernel Take
+
+StructuredBuffer<int> _Input;
+AppendStructuredBuffer<int> _Append;
+ConsumeStructuredBuffer<int> _Consume;
+RWStructuredBuffer<int> _Output;
+int _Count, _Threshold;
+
+[numthreads(8, 1, 1)]
+void Filter(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    int value = _Input[id.x];
+    if (value >= _Threshold) _Append.Append(value);
+}
+
+[numthreads(8, 1, 1)]
+void Take(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    _Output[id.x] = _Consume.Consume();
+}

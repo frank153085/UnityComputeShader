@@ -12,14 +12,14 @@
 | --- | --- | --- | --- |
 | 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 已完成并验证 |
 | 2 | 05–08 | 参数、纹理、多阶段图像处理 | 已完成并验证 |
-| 3 | 09–16 | GPU 数据管理 | 待编写 |
+| 3 | 09–16 | GPU 数据管理 | 已完成并验证 |
 | 4 | 17–25 | 线程协作与并行算法 | 待编写 |
 | 5 | 26–33 | GPU 绘制与粒子系统 | 待编写 |
 | 6 | 34–41 | GPU 剔除、LOD 与草地 | 待编写 |
 | 7 | 42–47 | 独立选修项目 | 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　8 / 54 章。第一篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开八个独立场景。各章末尾记录了验证环境和结果。
+**当前交付**　16 / 54 章。前两篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 16 个独立场景。各章末尾记录了验证环境和结果。
 
 - 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
 - 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
@@ -29,10 +29,20 @@
 - 第 06 章　[正文](01-Basics/06-纹理读取与写入.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter06/Chapter06.unity) · [练习答案](Exercises/06.md)
 - 第 07 章　[正文](01-Basics/07-多Kernel与计算流程.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter07/Chapter07.unity) · [练习答案](Exercises/07.md)
 - 第 08 章　[正文](01-Basics/08-高斯模糊图像处理器.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter08/Chapter08.unity) · [练习答案](Exercises/08.md)
+- 第 09 章　[正文](02-Buffer/09-初识ComputeBuffer.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter09/Chapter09.unity) · [练习答案](Exercises/09.md)
+- 第 10 章　[正文](02-Buffer/10-只读与可写缓冲区.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter10/Chapter10.unity) · [练习答案](Exercises/10.md)
+- 第 11 章　[正文](02-Buffer/11-CSharp与HLSL内存布局.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter11/Chapter11.unity) · [练习答案](Exercises/11.md)
+- 第 12 章　[正文](02-Buffer/12-GPU资源生命周期.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter12/Chapter12.unity) · [练习答案](Exercises/12.md)
+- 第 13 章　[正文](02-Buffer/13-同步与异步回读.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter13/Chapter13.unity) · [练习答案](Exercises/13.md)
+- 第 14 章　[正文](02-Buffer/14-Append与Consume.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter14/Chapter14.unity) · [练习答案](Exercises/14.md)
+- 第 15 章　[正文](02-Buffer/15-GraphicsBuffer与原始数据访问.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter15/Chapter15.unity) · [练习答案](Exercises/15.md)
+- 第 16 章　[正文](02-Buffer/16-Ping-Pong双缓冲.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter16/Chapter16.unity) · [练习答案](Exercises/16.md)
 
 **第一篇复习**　03–05 章先算有多少组、每个线程在哪，再决定要写什么颜色。06–08 章沿用同一张 257 × 257 的测试图，从逐像素滤镜过渡到多次调度和邻域读取。共用的[纹理与调度代码](../Assets/ComputeShaderTutorial/Common/ComputeLesson.cs)和[界面代码](../Assets/ComputeShaderTutorial/Common/LessonView.cs)放在 `Common/` 中。
 
-**下一章的衔接**　09 进入第二篇。把像素的二维坐标换成一维数组下标，用 ComputeBuffer 做数组加法。准备一组能整除和一组不能整除的元素数量，分别检查组数、越界保护和 CPU 对照结果。保留第一篇已交付场景的独立运行能力。
+**第二篇复习**　09–11 章学习数据上传、记录访问和布局检查，12–14 章处理生命周期、回读和可变长度结果，15–16 章对比顶点原地改写与双缓冲模拟。各章自行管理资源，共用[组件启停与调度](../Assets/ComputeShaderTutorial/Common/BufferLesson.cs)和[数据面板](../Assets/ComputeShaderTutorial/Common/LessonBoard.cs)。
+
+**下一章的衔接**　17 进入 GPU 并行编程。沿用第 09 章可核对的输入和第 03 章切换组尺寸的思路，固定工作量，对照不同组形状的输出和耗时。区分 CPU 提交时间与 GPU 执行时间，先校验输出，再解读测量结果。
 
 ## 第一篇　Compute Shader 入门
 
@@ -53,14 +63,14 @@
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
-| 09 | 初识 ComputeBuffer | GPU 数组加法，逐项对照 CPU 结果 |
-| 10 | StructuredBuffer 与 RWStructuredBuffer | 批量更新物体位置，对照只读输入和可写输出 |
-| 11 | C# 与 HLSL 内存布局 | 可视化结构体字段偏移与步长，在提交前检测不匹配 |
-| 12 | GPU 资源生命周期 | 重复启停、调整容量，观察资源创建、复用和释放次数 |
-| 13 | 同步与异步回读 | 对比 GetData 和 AsyncGPUReadback 的等待时间及结果延迟 |
-| 14 | Append 与 Consume | 按阈值筛选数据，显示计数器与取出的元素 |
-| 15 | GraphicsBuffer 与原始数据访问 | 直接修改网格顶点，显示原网格和变形结果 |
-| 16 | Ping-Pong 双缓冲 | 单步推进生命游戏，观察两张纹理交替读写 |
+| 09 | [初识 ComputeBuffer](02-Buffer/09-初识ComputeBuffer.md) | GPU 数组加法，逐项对照 CPU 结果 |
+| 10 | [StructuredBuffer 与 RWStructuredBuffer](02-Buffer/10-只读与可写缓冲区.md) | 批量更新物体位置，对照只读输入和可写输出 |
+| 11 | [C# 与 HLSL 内存布局](02-Buffer/11-CSharp与HLSL内存布局.md) | 可视化结构体字段偏移与步长，在提交前检测不匹配 |
+| 12 | [GPU 资源生命周期](02-Buffer/12-GPU资源生命周期.md) | 重复启停、调整容量，观察资源创建、复用和释放次数 |
+| 13 | [同步与异步回读](02-Buffer/13-同步与异步回读.md) | 对比 GetData 和 AsyncGPUReadback 的等待时间及结果延迟 |
+| 14 | [Append 与 Consume](02-Buffer/14-Append与Consume.md) | 按阈值筛选数据，显示计数器与取出的元素 |
+| 15 | [GraphicsBuffer 与原始数据访问](02-Buffer/15-GraphicsBuffer与原始数据访问.md) | 直接修改网格顶点，显示原网格和变形结果 |
+| 16 | [Ping-Pong 双缓冲](02-Buffer/16-Ping-Pong双缓冲.md) | 单步推进生命游戏，观察两张纹理交替读写 |
 
 **自测**　能解释谁拥有每个资源、何时可读写、是否需要回读，以及停用时应释放什么。
 

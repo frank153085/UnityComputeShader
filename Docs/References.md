@@ -37,6 +37,23 @@
 | [07　多 Kernel](01-Basics/07-多Kernel与计算流程.md) | 同名纹理为什么要在两次调度前分别绑定？ | 阅读 [Unity SetTexture](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeShader.SetTexture.html)，对照 [PipelineLab.cs](../Assets/ComputeShaderTutorial/01-Basics/Chapter07/PipelineLab.cs) 中的 `RunPass` |
 | [08　高斯模糊](01-Basics/08-高斯模糊图像处理器.md) | 为什么拆成两次扫描，哪些权重可以复用？ | [GPU Gems 3 第 40 章](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-40-incremental-computation-gaussian)，先读高斯权重和一维滤波部分，再选读递推优化 |
 
+## 学习第 09–16 章时
+
+对照工程里的 [BufferLesson.cs](../Assets/ComputeShaderTutorial/Common/BufferLesson.cs) 读启停和一维调度。要看某个具体算法时，优先打开本章同名的 C# 和 HLSL 源码。表格和方块由 [LessonBoard.cs](../Assets/ComputeShaderTutorial/Common/LessonBoard.cs) 绘制。
+
+| 章节 | 对照场景思考 | 推荐阅读 |
+| --- | --- | --- |
+| [09　数组加法](02-Buffer/09-初识ComputeBuffer.md) | 17 项整数一共多少字节，哪几行真的在传数据？ | [ComputeBuffer](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.html)、[SetData](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.SetData.html) 与 [GetData](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.GetData.html) |
+| [10　只读和可写](02-Buffer/10-只读与可写缓冲区.md) | 同为 ComputeBuffer，两个入口参数的读写权限由谁规定？ | [SetBuffer 的绑定方式](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeShader.SetBuffer.html) 和 [Unity 计算着色器手册](https://docs.unity3d.com/2022.3/Documentation/Manual/class-ComputeShader.html) |
+| [11　内存布局](02-Buffer/11-CSharp与HLSL内存布局.md) | 字段交换后为何总大小不变？ | [Marshal.OffsetOf](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.offsetof?view=net-8.0) 与 [结构化缓冲区的步长](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GraphicsBuffer.Target.Structured.html) |
+| [12　资源生命周期](02-Buffer/12-GPU资源生命周期.md) | 只读末项时，GetData 的源偏移以什么为单位？ | [局部回读](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.GetData.html) 和 [Release](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.Release.html) |
+| [13　异步回读](02-Buffer/13-同步与异步回读.md) | 请求何时完成，返回的数据能保留多久？ | [AsyncGPUReadback.Request](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Rendering.AsyncGPUReadback.Request.html)、[请求的 GetData](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Rendering.AsyncGPUReadbackRequest.GetData.html) 和 [WaitForCompletion](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Rendering.AsyncGPUReadbackRequest.WaitForCompletion.html) |
+| [14　追加与消费](02-Buffer/14-Append与Consume.md) | 哪个调用负责清零，哪个调用复制剩余数量？ | [SetCounterValue](https://docs.unity3d.com/cn/2022.3/ScriptReference/ComputeBuffer.SetCounterValue.html)、[CopyCount](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.CopyCount.html) 与 [ConsumeStructuredBuffer](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sm5-object-consumestructuredbuffer) |
+| [15　直接改写顶点](02-Buffer/15-GraphicsBuffer与原始数据访问.md) | 如何从 Position 找到正确的缓冲区和字节地址？ | [Mesh.GetVertexBuffer](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh.GetVertexBuffer.html)、[属性偏移](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh.GetVertexAttributeOffset.html) 和 [HLSL Store3](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sm5-object-rwbyteaddressbuffer-store3) |
+| [16　双缓冲](02-Buffer/16-Ping-Pong双缓冲.md) | 为什么每次交换后都要重新绑定纹理？ | [Unity SetTexture](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeShader.SetTexture.html) 与 [生命游戏的 B3/S23 规则](https://mail.conwaylife.com/wiki/GoL) |
+
+**源码选读**　先在 [MinimalCompute 的 2022.3 分支](https://github.com/cinight/MinimalCompute/tree/2022.3) 中找同步与异步读取的调用位置，再对照本工程的 [ReadbackLab.cs](../Assets/ComputeShaderTutorial/02-Buffer/Chapter13/ReadbackLab.cs)，标出数据的申请者、请求发出位置和释放位置。接着读 [Catlike Coding 的 Compute Shaders](https://catlikecoding.com/unity/tutorials/basics/compute-shaders/)，观察怎样让绘制阶段使用 GPU 上保留的位置。
+
 ## 随后续章节选读
 
 | 篇 | 资料 | 阅读重点 |

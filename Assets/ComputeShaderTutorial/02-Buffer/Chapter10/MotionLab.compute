@@ -1,0 +1,15 @@
+#pragma kernel Move
+
+StructuredBuffer<float4> _Initial;
+RWStructuredBuffer<float4> _Moved;
+int _Steps, _Count;
+
+[numthreads(8, 1, 1)]
+void Move(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    float4 item = _Initial[i];
+    item.xy += item.zw * _Steps;
+    _Moved[i] = item;
+}
