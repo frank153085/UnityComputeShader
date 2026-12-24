@@ -1,4 +1,5 @@
 #pragma kernel Grid4
+#pragma kernel Grid8x4
 #pragma kernel Grid8
 #pragma kernel Grid16x8
 
@@ -22,6 +23,12 @@ void Paint(uint2 p, uint2 group, uint2 local)
 
 [numthreads(4, 4, 1)]
 void Grid4(uint3 id : SV_DispatchThreadID, uint3 g : SV_GroupID, uint3 t : SV_GroupThreadID)
+{
+    Paint(id.xy, g.xy, t.xy);
+}
+
+[numthreads(8, 4, 1)]
+void Grid8x4(uint3 id : SV_DispatchThreadID, uint3 g : SV_GroupID, uint3 t : SV_GroupThreadID)
 {
     Paint(id.xy, g.xy, t.xy);
 }

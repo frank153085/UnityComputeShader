@@ -4,21 +4,21 @@ namespace ComputeShaderTutorial.Chapter03
 {
     public class GroupGrid : ComputeLesson
     {
-        private readonly string[] kernels = { "Grid4", "Grid8", "Grid16x8" };
-        private readonly Vector2Int[] sizes = { new Vector2Int(512, 512), new Vector2Int(513, 512), new Vector2Int(65, 64) };
+        private readonly string[] kernels = { "Grid4", "Grid8x4", "Grid8", "Grid16x8" };
+        private readonly Vector2Int[] sizes = { new Vector2Int(512, 512), new Vector2Int(513, 512), new Vector2Int(65, 64), new Vector2Int(65, 65) };
         private int sizeIndex, kernelIndex;
         private bool zoom, lines;
 
         protected override void Setup()
         {
             sizeIndex = 0;
-            kernelIndex = 1;
+            kernelIndex = System.Array.IndexOf(kernels, "Grid8");
             zoom = false;
             lines = true;
             view.Title("03", "线程组如何覆盖纹理", 4);
-            view.Options(0, "纹理尺寸", new[] { "512 × 512", "513 × 512", "65 × 64" }, sizeIndex,
+            view.Options(0, "纹理尺寸", new[] { "512 × 512", "513 × 512", "65 × 64", "65 × 65" }, sizeIndex,
                 i => { sizeIndex = i; Draw(); });
-            view.Options(1, "每组线程数", new[] { "4 × 4", "8 × 8", "16 × 8" }, kernelIndex,
+            view.Options(1, "每组线程数", new[] { "4 × 4" , "8 × 4","8 × 8", "16 × 8" }, kernelIndex,
                 i => { kernelIndex = i; Draw(); });
             view.Options(2, "预览范围", new[] { "整张纹理", "右侧 32 × 32" }, 0,
                 i => { zoom = i == 1; Draw(); });
@@ -44,12 +44,16 @@ namespace ComputeShaderTutorial.Chapter03
 
             int width = groupsX * (int)x;
             int height = groupsY * (int)y;
-            int extra = width * height - size.x * size.y;
+            // 右侧按覆盖高度计算，已经包含右上角。上侧只算纹理宽度内的部分。
+            int rightExtra = (width - size.x) * height;
+            int topExtra = (height - size.y) * size.x;
+            int extra = rightExtra + topExtra;
             // 放大只改变 RawImage 的 UV 范围，仍然计算整张纹理。
             Rect uv = zoom ? new Rect((size.x - 32f) / size.x, 0, 32f / size.x, 32f / size.y)
                            : new Rect(0, 0, 1, 1);
             view.Show(Output, zoom ? "右侧局部    /    32 × 32 px" : $"完整输出    /    {size.x} × {size.y} px",
-                $"Dispatch ({groupsX}, {groupsY}, 1)    ·    覆盖 {width} × {height}\n提前返回 {extra} 个线程", uv: uv);
+                $"Dispatch ({groupsX}, {groupsY}, 1)    ·    覆盖 {width} × {height}\n" +
+                $"提前返回 {extra} 个线程 = 右侧 {rightExtra} + 上侧 {topExtra}", uv: uv);
         }
     }
 }
