@@ -10,8 +10,8 @@
 
 | 批次 | 章节 | 本批成果 | 进度 |
 | --- | --- | --- | --- |
-| 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 第 01–02 章已完成并验证，03–04 待编写 |
-| 2 | 05–08 | 参数、纹理、多阶段图像处理 | 待编写 |
+| 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 已完成并验证 |
+| 2 | 05–08 | 参数、纹理、多阶段图像处理 | 已完成并验证 |
 | 3 | 09–16 | GPU 数据管理 | 待编写 |
 | 4 | 17–25 | 线程协作与并行算法 | 待编写 |
 | 5 | 26–33 | GPU 绘制与粒子系统 | 待编写 |
@@ -19,12 +19,20 @@
 | 7 | 42–47 | 独立选修项目 | 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　2 / 54 章。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开两个独立场景。各章末尾记录了验证环境和结果。
+**当前交付**　8 / 54 章。第一篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开八个独立场景。各章末尾记录了验证环境和结果。
 
 - 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
 - 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
+- 第 03 章　[正文](01-Basics/03-线程与线程组.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter03/Chapter03.unity) · [练习答案](Exercises/03.md)
+- 第 04 章　[正文](01-Basics/04-四种线程索引.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter04/Chapter04.unity) · [练习答案](Exercises/04.md)
+- 第 05 章　[正文](01-Basics/05-CSharp参数传递.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter05/Chapter05.unity) · [练习答案](Exercises/05.md)
+- 第 06 章　[正文](01-Basics/06-纹理读取与写入.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter06/Chapter06.unity) · [练习答案](Exercises/06.md)
+- 第 07 章　[正文](01-Basics/07-多Kernel与计算流程.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter07/Chapter07.unity) · [练习答案](Exercises/07.md)
+- 第 08 章　[正文](01-Basics/08-高斯模糊图像处理器.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter08/Chapter08.unity) · [练习答案](Exercises/08.md)
 
-**下一章的衔接**　03 从前两章的 `[numthreads(8, 8, 1)]` 出发，用颜色标出每个线程组负责的像素，先比较 512 和 513 的宽度，再切换不同组尺寸的预编译 Kernel。显示实际组数、覆盖范围和多余线程数，保留越界保护。04 再系统比较四种线程索引。后续示例保持前面各章可独立运行。
+**第一篇复习**　03–05 章先算有多少组、每个线程在哪，再决定要写什么颜色。06–08 章沿用同一张 257 × 257 的测试图，从逐像素滤镜过渡到多次调度和邻域读取。共用的[纹理与调度代码](../Assets/ComputeShaderTutorial/Common/ComputeLesson.cs)和[界面代码](../Assets/ComputeShaderTutorial/Common/LessonView.cs)放在 `Common/` 中。
+
+**下一章的衔接**　09 进入第二篇。把像素的二维坐标换成一维数组下标，用 ComputeBuffer 做数组加法。准备一组能整除和一组不能整除的元素数量，分别检查组数、越界保护和 CPU 对照结果。保留第一篇已交付场景的独立运行能力。
 
 ## 第一篇　Compute Shader 入门
 
@@ -32,12 +40,12 @@
 | --- | --- | --- |
 | 01 | [初识 Compute Shader](01-Basics/01-初识ComputeShader.md) | 在 GPU 上给纹理填色，点击按钮观察整张图换色 |
 | 02 | [Compute Shader 的语法结构](01-Basics/02-ComputeShader的语法结构.md) | 切换 RGBA 通道，观察写入的颜色分量 |
-| 03 | 线程、线程组与 Dispatch | 显示组边界，切换组大小和纹理尺寸，检查边缘覆盖 |
-| 04 | 四种线程索引 | 切换全局、组、组内与展平索引，绘制渐变、网格和棋盘格 |
-| 05 | C# 参数传递 | 调整圆心、半径和颜色，实时绘制圆形 |
-| 06 | 纹理读取与写入 | 对比原图、灰度、反色与亮度调整 |
-| 07 | 多 Kernel 与计算流程 | 切换图像处理顺序，查看每一步的中间纹理 |
-| 08 | 阶段实践 · 图像处理器 | 组合横向、纵向高斯模糊，对照原图检查边缘 |
+| 03 | [线程、线程组与 Dispatch](01-Basics/03-线程与线程组.md) | 显示组边界，切换组大小和纹理尺寸，检查边缘覆盖 |
+| 04 | [四种线程索引](01-Basics/04-四种线程索引.md) | 切换全局、组、组内与展平索引，绘制渐变、网格和棋盘格 |
+| 05 | [C# 参数传递](01-Basics/05-CSharp参数传递.md) | 调整圆心、半径和颜色，实时绘制圆形 |
+| 06 | [纹理读取与写入](01-Basics/06-纹理读取与写入.md) | 对比原图、灰度、反色与亮度调整 |
+| 07 | [多 Kernel 与计算流程](01-Basics/07-多Kernel与计算流程.md) | 切换图像处理顺序，查看每一步的中间纹理 |
+| 08 | [阶段实践 · 图像处理器](01-Basics/08-高斯模糊图像处理器.md) | 组合横向、纵向高斯模糊，对照原图检查边缘 |
 
 **自测**　给出任意宽高，能算出调度组数，说明越界线程如何处理，并追踪一个像素从输入到输出的过程。
 

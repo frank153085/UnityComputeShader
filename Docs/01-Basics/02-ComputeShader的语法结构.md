@@ -282,4 +282,4 @@ pixel = float4(0.0, _Color.g, 0.0, 1.0);
 
 测试覆盖随章提供的原版场景。没有手动用鼠标逐项点击，也没有验证独立播放器、移动平台和其他图形 API。
 
-[上一章 · 初识 Compute Shader](01-初识ComputeShader.md) · [教程首页](../../README.md) · [查看后续章节](../StudyPlan.md)
+[上一章 · 初识 Compute Shader](01-初识ComputeShader.md) · [教程首页](../../README.md) · [下一章 · 线程、线程组与 Dispatch](03-线程与线程组.md)

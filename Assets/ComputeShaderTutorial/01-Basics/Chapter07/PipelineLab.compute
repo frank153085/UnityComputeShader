@@ -1,0 +1,30 @@
+#pragma kernel Gain
+#pragma kernel Invert
+
+Texture2D<float4> _Source;
+RWTexture2D<float4> _Result;
+float _Gain;
+
+[numthreads(8, 8, 1)]
+void Gain(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+
+    float4 src = _Source.Load(int3(id.xy, 0));
+    _Result[id.xy] = float4(saturate(src.rgb * _Gain), src.a);
+}
+
+[numthreads(8, 8, 1)]
+void Invert(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+
+    float4 src = _Source.Load(int3(id.xy, 0));
+    _Result[id.xy] = float4(1.0 - src.rgb, src.a);
+}

@@ -1,0 +1,49 @@
+#pragma kernel Horizontal
+#pragma kernel Vertical
+
+Texture2D<float4> _Source;
+RWTexture2D<float4> _Result;
+float _Sigma;
+int _Radius;
+int _Edge;
+
+// 两个 Kernel 只改变取样方向。坐标用有符号整数，允许负偏移。
+void Blur(int2 p, int2 axis)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    int2 size = int2(width, height);
+    if (any(p >= size))
+        return;
+
+    float3 sum = 0.0;
+    float weightSum = 0.0;
+    [loop]
+    for (int i = -_Radius; i <= _Radius; i++)
+    {
+        float weight = exp(-0.5 * i * i / (_Sigma * _Sigma));
+        int2 q = p + axis * i;
+        // 补黑模式中，越界位置贡献黑色，但权重仍应计入分母。
+        weightSum += weight;
+        if (_Edge == 1 && (any(q < 0) || any(q >= size)))
+            continue;
+
+        q = clamp(q, int2(0, 0), size - 1);
+        sum += _Source.Load(int3(q, 0)).rgb * weight;
+    }
+
+    // 本章的测试图全部不透明。
+    _Result[p] = float4(sum / weightSum, 1.0);
+}
+
+[numthreads(8, 8, 1)]
+void Horizontal(uint3 id : SV_DispatchThreadID)
+{
+    Blur(int2(id.xy), int2(1, 0));
+}
+
+[numthreads(8, 8, 1)]
+void Vertical(uint3 id : SV_DispatchThreadID)
+{
+    Blur(int2(id.xy), int2(0, 1));
+}

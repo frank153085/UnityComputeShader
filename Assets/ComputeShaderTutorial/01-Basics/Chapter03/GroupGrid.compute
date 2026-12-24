@@ -1,0 +1,39 @@
+#pragma kernel Grid4
+#pragma kernel Grid8
+#pragma kernel Grid16x8
+
+RWTexture2D<float4> _Result;
+int _Lines;
+
+void Paint(uint2 p, uint2 group, uint2 local)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (p.x >= width || p.y >= height)
+        return;
+
+    // 每组一种底色，组内第一行和第一列标出边界。
+    bool even = (group.x + group.y) % 2 == 0;
+    float3 color = even ? float3(0.03, 0.50, 0.46) : float3(0.08, 0.21, 0.49);
+    if (_Lines != 0 && (local.x == 0 || local.y == 0))
+        color = float3(0.012, 0.026, 0.065);
+    _Result[p] = float4(color, 1);
+}
+
+[numthreads(4, 4, 1)]
+void Grid4(uint3 id : SV_DispatchThreadID, uint3 g : SV_GroupID, uint3 t : SV_GroupThreadID)
+{
+    Paint(id.xy, g.xy, t.xy);
+}
+
+[numthreads(8, 8, 1)]
+void Grid8(uint3 id : SV_DispatchThreadID, uint3 g : SV_GroupID, uint3 t : SV_GroupThreadID)
+{
+    Paint(id.xy, g.xy, t.xy);
+}
+
+[numthreads(16, 8, 1)]
+void Grid16x8(uint3 id : SV_DispatchThreadID, uint3 g : SV_GroupID, uint3 t : SV_GroupThreadID)
+{
+    Paint(id.xy, g.xy, t.xy);
+}
