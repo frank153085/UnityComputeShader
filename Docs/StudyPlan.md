@@ -10,7 +10,7 @@
 
 | 批次 | 章节 | 本批成果 | 进度 |
 | --- | --- | --- | --- |
-| 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 第 01 章已完成并验证，02–04 待编写 |
+| 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 第 01–02 章已完成并验证，03–04 待编写 |
 | 2 | 05–08 | 参数、纹理、多阶段图像处理 | 待编写 |
 | 3 | 09–16 | GPU 数据管理 | 待编写 |
 | 4 | 17–25 | 线程协作与并行算法 | 待编写 |
@@ -19,16 +19,19 @@
 | 7 | 42–47 | 独立选修项目 | 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　1 / 54 章。已完成[第一章正文](01-Basics/01-初识ComputeShader.md)、[配套场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity)、[练习答案](Exercises/01.md)和 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs)。第一章末尾记录了验证环境和结果。
+**当前交付**　2 / 54 章。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开两个独立场景。各章末尾记录了验证环境和结果。
 
-**下一章的衔接**　02 沿用第一章的“点击换色”操作，在独立场景中增加颜色通道切换。对照 C# 绑定名和 HLSL 声明，讲清入口、类型、分量与赋值。03 再讲组数计算，04 再区分各个索引。做下一章时保留上一章可运行的最终状态。
+- 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
+- 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
+
+**下一章的衔接**　03 从前两章的 `[numthreads(8, 8, 1)]` 出发，用颜色标出每个线程组负责的像素，先比较 512 和 513 的宽度，再切换不同组尺寸的预编译 Kernel。显示实际组数、覆盖范围和多余线程数，保留越界保护。04 再系统比较四种线程索引。后续示例保持前面各章可独立运行。
 
 ## 第一篇　Compute Shader 入门
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
 | 01 | [初识 Compute Shader](01-Basics/01-初识ComputeShader.md) | 在 GPU 上给纹理填色，点击按钮观察整张图换色 |
-| 02 | Compute Shader 的语法结构 | 切换 RGBA 通道，观察写入的颜色分量 |
+| 02 | [Compute Shader 的语法结构](01-Basics/02-ComputeShader的语法结构.md) | 切换 RGBA 通道，观察写入的颜色分量 |
 | 03 | 线程、线程组与 Dispatch | 显示组边界，切换组大小和纹理尺寸，检查边缘覆盖 |
 | 04 | 四种线程索引 | 切换全局、组、组内与展平索引，绘制渐变、网格和棋盘格 |
 | 05 | C# 参数传递 | 调整圆心、半径和颜色，实时绘制圆形 |

@@ -248,4 +248,4 @@ DispatchCount++;
 
 本次通过事件系统触发按钮，未手动点击窗口。其他图形 API、移动设备和最终独立播放器尚未验证。
 
-[返回教程首页](../../README.md) · [查看后续章节](../StudyPlan.md)
+[返回教程首页](../../README.md) · [下一章 · Compute Shader 的语法结构](02-ComputeShader的语法结构.md) · [查看学习计划](../StudyPlan.md)

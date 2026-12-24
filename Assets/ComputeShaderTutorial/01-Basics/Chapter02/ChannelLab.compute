@@ -1,0 +1,27 @@
+#pragma kernel ShowChannel
+
+RWTexture2D<float4> _Result;
+float4 _Color;
+int _Channel; // 0 原色，1 红，2 绿，3 蓝，4 Alpha
+
+[numthreads(8, 8, 1)]
+void ShowChannel(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+
+    // 原色保留输入 Alpha。查看单个通道时，用不透明的灰度显示它的数值。
+    float4 pixel = _Color;
+    if (_Channel == 1)
+        pixel = float4(_Color.rrr, 1.0);
+    else if (_Channel == 2)
+        pixel = float4(_Color.ggg, 1.0);
+    else if (_Channel == 3)
+        pixel = float4(_Color.bbb, 1.0);
+    else if (_Channel == 4)
+        pixel = float4(_Color.aaa, 1.0);
+
+    _Result[id.xy] = pixel;
+}
