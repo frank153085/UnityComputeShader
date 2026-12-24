@@ -1,0 +1,26 @@
+#pragma kernel DrawCircle
+
+RWTexture2D<float4> _Result;
+float4 _Center;
+float _Radius;
+float4 _Color;
+float _Thickness;
+
+[numthreads(8, 8, 1)]
+void DrawCircle(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+
+    // 坐标使用像素单位。取像素中心，边缘留一个像素宽的过渡。
+    float2 p = float2(id.xy) + 0.5;
+    float d = length(p - _Center.xy);
+    float outer = saturate(_Radius + 0.5 - d);
+    float innerRadius = max(_Radius - _Thickness, 0.0);
+    float inner = innerRadius > 0.0 ? saturate(innerRadius + 0.5 - d) : 0.0;
+    float coverage = outer - inner;
+    float3 background = float3(0.018, 0.043, 0.092);
+    _Result[id.xy] = float4(lerp(background, _Color.rgb, coverage), 1.0);
+}

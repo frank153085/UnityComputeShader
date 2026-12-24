@@ -134,7 +134,7 @@ void DrawCircle(uint3 id : SV_DispatchThreadID)
 2. 如何让用户用 0 到 1 表示圆心位置，同时继续用像素表示半径？把 `(0.25, 0.75)` 换算到一张 320 × 180 的纹理。
 3. 在副本里添加一个可调的环宽参数。怎样用同一个距离画出外半径 72、宽 6 的空心圆，同时保留内外边缘过渡？
 
-[对照参考答案](../Exercises/05.md) · [查阅 HLSL 的 saturate](https://learn.microsoft.com/zh-cn/windows/win32/direct3dhlsl/dx-graphics-hlsl-saturate)
+[对照参考答案](../Exercises/05.md) · [补充讲解 · 用两个实心圆画出圆环](05.1-圆环算法.md) · [查阅 HLSL 的 saturate](https://learn.microsoft.com/zh-cn/windows/win32/direct3dhlsl/dx-graphics-hlsl-saturate)
 
 **本章小结**　C# 决定这一批线程共用哪些值，线程用自己的坐标把这些值变成像素颜色。下一章会再绑定一张纹理，让每个线程读取一份已有的颜色。
 

@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d61d425b0117a5540b8451371cb01a2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shader: {fileID: 7200000, guid: 10f0751e81661e84ba5a4c62e04bd9cd, type: 3}
+  shader: {fileID: 7200000, guid: 63950eb463e48d64185fb6a451d7967d, type: 3}
 --- !u!4 &60623774
 Transform:
   m_ObjectHideFlags: 0
