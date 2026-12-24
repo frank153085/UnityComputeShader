@@ -1,0 +1,17 @@
+#pragma kernel Fill
+
+// C# 用 SetTexture 绑定目标纹理，用 SetVector 传入颜色。
+RWTexture2D<float4> _Result;
+float4 _Color;
+
+// 每组 8 × 8 个线程，每个有效线程负责一个像素。
+[numthreads(8, 8, 1)]
+void Fill(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+
+    _Result[id.xy] = _Color;
+}
