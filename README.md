@@ -2,7 +2,7 @@
 
 第一次学 Compute Shader，先试着回答一个问题。**点击一次按钮后，谁给一张 512 × 512 纹理上的每个像素换了颜色？**
 
-[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
+[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [第三篇 · GPU 并行编程](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
 
 ## 先运行，再读源码
 
@@ -13,7 +13,7 @@
 
 ## 可运行章节
 
-前两篇 01–16 章已完成。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
+前三篇 01–25 章已完成。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
 
 ### 第一篇　Compute Shader 入门
 
@@ -46,5 +46,23 @@
 | [16　Ping-Pong 双缓冲](Docs/02-Buffer/16-Ping-Pong双缓冲.md) | 单步推进生命游戏，对照当前代与上一代 | [Chapter16.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/Chapter16.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.compute) |
 
 第 13 章在不支持异步回读的设备上仍可试用同步路径。第 15 章还使用[网格预览着色器](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/WavePreview.shader)。第 16 章需支持 `ARGBFloat` 随机写入。各章文末记录了实际验证范围。
+
+### 第三篇　GPU 并行编程
+
+先问每个线程读哪里、写哪里，再判断它需要等谁。第 17–20 章用计数和数组交换研究协作，第 21–23 章把求和变成保序筛选，第 24–25 章用排序和空间查询练习验证复杂算法。
+
+| 章节 | 动手做什么 | 场景 | 核心源码 |
+| --- | --- | --- | --- |
+| [17　GPU 硬件与执行模型](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) | 固定工作量，对比三种线程组的覆盖范围和 CPU 调用耗时 | [Chapter17.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter17/Chapter17.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter17/GroupTiming.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter17/GroupTiming.compute) |
+| [18　竞态条件与原子操作](Docs/03-ParallelProgramming/18-竞态条件与原子操作.md) | 让 4096 个线程写同一个计数器，比较普通加法和原子加法 | [Chapter18.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter18/Chapter18.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter18/CounterLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter18/CounterLab.compute) |
+| [19　groupshared 共享内存](Docs/03-ParallelProgramming/19-groupshared共享内存.md) | 用邻域求和检查组边界，对比两种写法的理论读取次数 | [Chapter19.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter19/Chapter19.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter19/TileLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter19/TileLab.compute) |
+| [20　内存屏障与线程同步](Docs/03-ParallelProgramming/20-内存屏障与线程同步.md) | 先在组内翻转，再跨组循环移位，追踪一个数的来源 | [Chapter20.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter20/Chapter20.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter20/BarrierLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter20/BarrierLab.compute) |
+| [21　Parallel Reduction 并行归约](Docs/03-ParallelProgramming/21-并行归约.md) | 让九个数两两相加，跟踪每一轮落单的尾项 | [Chapter21.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter21/Chapter21.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter21/ReductionLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter21/ReductionLab.compute) |
+| [22　Prefix Sum 并行前缀和](Docs/03-ParallelProgramming/22-并行前缀和.md) | 切换是否包含当前项，按间距 1、2、4 逐轮累加 | [Chapter22.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/Chapter22.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/ScanLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/ScanLab.compute) |
+| [23　Stream Compaction 流压缩](Docs/03-ParallelProgramming/23-流压缩.md) | 将标记变成连续下标，检查两个 7 是否保留原顺序 | [Chapter23.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/Chapter23.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/CompactLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/CompactLab.compute) |
+| [24　Bitonic Sort 双调排序](Docs/03-ParallelProgramming/24-双调排序.md) | 单步播放六轮比较交换，切换升序、降序与重复值 | [Chapter24.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter24/Chapter24.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter24/BitonicLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter24/BitonicLab.compute) |
+| [25　Spatial Hash 空间哈希](Docs/03-ParallelProgramming/25-空间哈希.md) | 移动查询点，比较两种桶数下的访问次数、候选与命中 | [Chapter25.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/Chapter25.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.compute) |
+
+第三篇用小规模数据和同步回读显示中间结果。第 17 章区分提交和回读的 CPU 耗时，第 18 章特意保留有竞态的普通写入作为对照。运行时优先核对结果，耗时和竞态读数可能与截图不同。
 
 后续章节按[教学计划](Docs/StudyPlan.md)更新。原有 `SampleScene` 与构建场景列表保留，教学场景请从上面的入口单独打开。

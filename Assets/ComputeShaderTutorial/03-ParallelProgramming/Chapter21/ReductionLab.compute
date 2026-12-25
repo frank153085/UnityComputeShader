@@ -1,0 +1,20 @@
+#pragma kernel ReducePairs
+
+StructuredBuffer<int> _Input;
+RWStructuredBuffer<int> _Output;
+int _InputCount;
+int _Count;
+
+[numthreads(4, 1, 1)]
+void ReducePairs(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+
+    uint left = 2u * i;
+    int sum = _Input[left];
+    // 末尾没有搭档时，跳过第二次读取，相当于加零。
+    if (left + 1u < (uint)_InputCount)
+        sum += _Input[left + 1u];
+    _Output[i] = sum;
+}

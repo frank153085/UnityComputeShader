@@ -1,0 +1,45 @@
+#pragma kernel Direct
+#pragma kernel Tiled
+
+#define WIDTH 8
+#define MAX_RADIUS 2
+
+StructuredBuffer<int> _Input;
+RWStructuredBuffer<int> _Output;
+int _Count, _Radius;
+
+// 边界策略和第 08 章的复制边缘相同。
+int ReadInput(int i)
+{
+    return _Input[clamp(i, 0, _Count - 1)];
+}
+
+[numthreads(WIDTH, 1, 1)]
+void Direct(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    int sum = 0;
+    for (int k = -_Radius; k <= _Radius; k++)
+        sum += ReadInput((int)id.x + k);
+    _Output[id.x] = sum;
+}
+
+// 每个线程组各有一份。两端各为最大半径预留两个位置。
+groupshared int tile[WIDTH + 2 * MAX_RADIUS];
+
+[numthreads(WIDTH, 1, 1)]
+void Tiled(uint3 id : SV_DispatchThreadID, uint3 group : SV_GroupID, uint lane : SV_GroupIndex)
+{
+    int first = (int)group.x * WIDTH - _Radius;
+    // 每轮每个线程负责一个槽。第二轮补齐左右扩展后多出的槽位。
+    for (int slot = (int)lane; slot < WIDTH + 2 * _Radius; slot += WIDTH)
+        tile[slot] = ReadInput(first + slot);
+
+    GroupMemoryBarrierWithGroupSync();
+    if (id.x >= (uint)_Count) return;
+
+    int sum = 0;
+    for (int k = 0; k <= 2 * _Radius; k++)
+        sum += tile[(int)lane + k];
+    _Output[id.x] = sum;
+}

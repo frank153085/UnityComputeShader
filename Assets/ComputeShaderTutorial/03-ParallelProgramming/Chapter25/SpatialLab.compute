@@ -1,0 +1,61 @@
+#pragma kernel Build
+#pragma kernel Query
+
+StructuredBuffer<int2> _Positions;
+RWStructuredBuffer<int> _Heads;
+RWStructuredBuffer<int> _Next;
+RWStructuredBuffer<int> _Flags;
+RWStructuredBuffer<int> _Visits;
+int _Count, _PointCount, _CellSize, _Side, _Buckets;
+int2 _Center;
+int _Reach, _Radius;
+
+// 所有参与查找的点都在非负网格内。
+int2 CellOf(int2 p)
+{
+    return int2(uint2(p) / (uint)_CellSize);
+}
+
+uint Bucket(int2 cell)
+{
+    uint key = (uint)(cell.x + cell.y * _Side);
+    return (key ^ (key >> 3)) % (uint)_Buckets;
+}
+
+[numthreads(8, 1, 1)]
+void Build(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    uint bucket = Bucket(CellOf(_Positions[id.x]));
+    int oldHead;
+    InterlockedExchange(_Heads[bucket], (int)id.x, oldHead);
+    _Next[id.x] = oldHead;
+}
+
+[numthreads(8, 1, 1)]
+void Query(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    uint width = (uint)(2 * _Reach + 1);
+    int2 cell = CellOf(_Center) + int2(id.x % width, id.x / width) - _Reach;
+    _Visits[id.x] = 0;
+    if (any(cell < 0) || any(cell >= _Side)) return;
+
+    int cursor = _Heads[Bucket(cell)];
+    int visited = 0;
+    [loop]
+    for (int i = 0; i < _PointCount; i++)
+    {
+        if (cursor < 0 || cursor >= _PointCount) break;
+        int2 p = _Positions[cursor];
+        visited++;
+        // 不同格子可能进同一个桶。确认格子相等后才有权写这个点。
+        if (all(CellOf(p) == cell))
+        {
+            int2 d = p - _Center;
+            _Flags[cursor] = d.x * d.x + d.y * d.y <= _Radius * _Radius ? 2 : 1;
+        }
+        cursor = _Next[cursor];
+    }
+    _Visits[id.x] = visited;
+}

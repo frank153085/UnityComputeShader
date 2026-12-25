@@ -1,0 +1,35 @@
+#pragma kernel FlipGroup
+#pragma kernel Shift
+
+#define WIDTH 4
+
+StructuredBuffer<int> _Input;
+RWStructuredBuffer<int> _Flipped;
+StructuredBuffer<int> _Previous;
+RWStructuredBuffer<int> _Output;
+int _Count, _Shift;
+
+groupshared int blockValues[WIDTH];
+
+[numthreads(WIDTH, 1, 1)]
+void FlipGroup(uint3 id : SV_DispatchThreadID, uint lane : SV_GroupIndex)
+{
+    uint first = id.x - lane;
+    uint valid = min((uint)WIDTH, (uint)_Count - first);
+    // 只有有效线程读输入。组里的所有线程都必须经过屏障。
+    if (lane < valid)
+        blockValues[lane] = _Input[id.x];
+    GroupMemoryBarrierWithGroupSync();
+    if (lane >= valid) return;
+
+    _Flipped[id.x] = blockValues[valid - 1u - lane];
+}
+
+[numthreads(WIDTH, 1, 1)]
+void Shift(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    // 右移时，从左边找来源。当前组可能读取上一轮另一个组的输出。
+    uint source = (id.x + (uint)_Count - (uint)_Shift) % (uint)_Count;
+    _Output[id.x] = _Previous[source];
+}

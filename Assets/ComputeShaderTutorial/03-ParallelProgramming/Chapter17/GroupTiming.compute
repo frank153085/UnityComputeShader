@@ -1,0 +1,31 @@
+#pragma kernel Grid8x8
+#pragma kernel Grid16x4
+#pragma kernel Grid16x16
+
+RWStructuredBuffer<int> _Output;
+int2 _Size;
+
+void Evaluate(uint2 p)
+{
+    if (any(p >= uint2(_Size))) return;
+    uint index = p.y * (uint)_Size.x + p.x;
+    _Output[index] = 3 * (int)p.x + 5 * (int)p.y + 1;
+}
+
+[numthreads(8, 8, 1)]
+void Grid8x8(uint3 id : SV_DispatchThreadID)
+{
+    Evaluate(id.xy);
+}
+
+[numthreads(16, 4, 1)]
+void Grid16x4(uint3 id : SV_DispatchThreadID)
+{
+    Evaluate(id.xy);
+}
+
+[numthreads(16, 16, 1)]
+void Grid16x16(uint3 id : SV_DispatchThreadID)
+{
+    Evaluate(id.xy);
+}

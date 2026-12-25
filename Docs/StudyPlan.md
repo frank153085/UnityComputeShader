@@ -13,13 +13,13 @@
 | 1 | 01–04 | 首页、基础调用、线程与索引可视化 | 已完成并验证 |
 | 2 | 05–08 | 参数、纹理、多阶段图像处理 | 已完成并验证 |
 | 3 | 09–16 | GPU 数据管理 | 已完成并验证 |
-| 4 | 17–25 | 线程协作与并行算法 | 待编写 |
+| 4 | 17–25 | 线程协作与并行算法 | 已完成并验证 |
 | 5 | 26–33 | GPU 绘制与粒子系统 | 待编写 |
 | 6 | 34–41 | GPU 剔除、LOD 与草地 | 待编写 |
 | 7 | 42–47 | 独立选修项目 | 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　16 / 54 章。前两篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 16 个独立场景。各章末尾记录了验证环境和结果。
+**当前交付**　25 / 54 章。前三篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 25 个独立场景。各章末尾记录了验证环境和结果。
 
 - 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
 - 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
@@ -37,12 +37,23 @@
 - 第 14 章　[正文](02-Buffer/14-Append与Consume.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter14/Chapter14.unity) · [练习答案](Exercises/14.md)
 - 第 15 章　[正文](02-Buffer/15-GraphicsBuffer与原始数据访问.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter15/Chapter15.unity) · [练习答案](Exercises/15.md)
 - 第 16 章　[正文](02-Buffer/16-Ping-Pong双缓冲.md) · [场景](../Assets/ComputeShaderTutorial/02-Buffer/Chapter16/Chapter16.unity) · [练习答案](Exercises/16.md)
+- 第 17 章　[正文](03-ParallelProgramming/17-GPU硬件与执行模型.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter17/Chapter17.unity) · [练习答案](Exercises/17.md)
+- 第 18 章　[正文](03-ParallelProgramming/18-竞态条件与原子操作.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter18/Chapter18.unity) · [练习答案](Exercises/18.md)
+- 第 19 章　[正文](03-ParallelProgramming/19-groupshared共享内存.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter19/Chapter19.unity) · [练习答案](Exercises/19.md)
+- 第 20 章　[正文](03-ParallelProgramming/20-内存屏障与线程同步.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter20/Chapter20.unity) · [练习答案](Exercises/20.md)
+- 第 21 章　[正文](03-ParallelProgramming/21-并行归约.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter21/Chapter21.unity) · [练习答案](Exercises/21.md)
+- 第 22 章　[正文](03-ParallelProgramming/22-并行前缀和.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/Chapter22.unity) · [练习答案](Exercises/22.md)
+- 第 23 章　[正文](03-ParallelProgramming/23-流压缩.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/Chapter23.unity) · [练习答案](Exercises/23.md)
+- 第 24 章　[正文](03-ParallelProgramming/24-双调排序.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter24/Chapter24.unity) · [练习答案](Exercises/24.md)
+- 第 25 章　[正文](03-ParallelProgramming/25-空间哈希.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/Chapter25.unity) · [练习答案](Exercises/25.md)
 
 **第一篇复习**　03–05 章先算有多少组、每个线程在哪，再决定要写什么颜色。06–08 章沿用同一张 257 × 257 的测试图，从逐像素滤镜过渡到多次调度和邻域读取。共用的[纹理与调度代码](../Assets/ComputeShaderTutorial/Common/ComputeLesson.cs)和[界面代码](../Assets/ComputeShaderTutorial/Common/LessonView.cs)放在 `Common/` 中。
 
 **第二篇复习**　09–11 章学习数据上传、记录访问和布局检查，12–14 章处理生命周期、回读和可变长度结果，15–16 章对比顶点原地改写与双缓冲模拟。各章自行管理资源，共用[组件启停与调度](../Assets/ComputeShaderTutorial/Common/BufferLesson.cs)和[数据面板](../Assets/ComputeShaderTutorial/Common/LessonBoard.cs)。
 
-**下一章的衔接**　17 进入 GPU 并行编程。沿用第 09 章可核对的输入和第 03 章切换组尺寸的思路，固定工作量，对照不同组形状的输出和耗时。区分 CPU 提交时间与 GPU 执行时间，先校验输出，再解读测量结果。
+**第三篇复习**　17–20 章先标出每个线程写入的地址，区分独占、原子更新、组内同步与跨组依赖。21–23 章对照归约、扫描与压缩，手算重复值在输出中的位置。24–25 章用 CPU 对照检查每轮比较和每个候选点。可用[第 25 章的篇末自测](03-ParallelProgramming/25-空间哈希.md)串起这些概念。
+
+**下一章的衔接**　26 进入 GPU 图形渲染。沿用第 10 章的位置更新和第 15 章的顶点数据思路，让计算着色器写位置，渲染着色器直接读取同一份缓冲区。先检查数据布局和绘制数量，再观察画面。
 
 ## 第一篇　Compute Shader 入门
 
@@ -78,15 +89,15 @@
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
-| 17 | GPU 硬件与执行模型 | 固定工作量，更换线程组配置，对比结果和耗时 |
-| 18 | 竞态条件与原子操作 | 重复运行并发计数，对比普通写入和原子累加 |
-| 19 | groupshared 共享内存 | 对照朴素卷积与组内缓存版本的结果和读取次数 |
-| 20 | 内存屏障与线程同步 | 分阶段观察组内协作，标出跨组依赖需要拆分的位置 |
-| 21 | Parallel Reduction 并行归约 | 逐轮缩小数组，检查每轮部分和与最终总和 |
-| 22 | Prefix Sum 并行前缀和 | 单步展示前缀和，比较包含和排除当前元素两种结果 |
-| 23 | Stream Compaction 流压缩 | 将筛选标记变成连续的输出索引 |
-| 24 | Bitonic Sort 双调排序 | 按比较阶段播放柱状图，检查最终顺序 |
-| 25 | Spatial Hash 空间哈希 | 高亮邻域候选，与全量搜索对照正确性 |
+| 17 | [GPU 硬件与执行模型](03-ParallelProgramming/17-GPU硬件与执行模型.md) | 固定工作量，对比三种线程组的覆盖范围和 CPU 调用耗时 |
+| 18 | [竞态条件与原子操作](03-ParallelProgramming/18-竞态条件与原子操作.md) | 让 4096 个线程写同一个计数器，比较普通加法和原子加法 |
+| 19 | [groupshared 共享内存](03-ParallelProgramming/19-groupshared共享内存.md) | 用邻域求和检查组边界，对比两种写法的理论读取次数 |
+| 20 | [内存屏障与线程同步](03-ParallelProgramming/20-内存屏障与线程同步.md) | 分阶段观察组内协作，标出跨组依赖需要拆分的位置 |
+| 21 | [Parallel Reduction 并行归约](03-ParallelProgramming/21-并行归约.md) | 逐轮缩小数组，检查每轮部分和与最终总和 |
+| 22 | [Prefix Sum 并行前缀和](03-ParallelProgramming/22-并行前缀和.md) | 单步展示前缀和，比较包含和排除当前元素两种结果 |
+| 23 | [Stream Compaction 流压缩](03-ParallelProgramming/23-流压缩.md) | 将筛选标记变成连续的输出索引 |
+| 24 | [Bitonic Sort 双调排序](03-ParallelProgramming/24-双调排序.md) | 按比较阶段播放柱状图，检查最终顺序 |
+| 25 | [Spatial Hash 空间哈希](03-ParallelProgramming/25-空间哈希.md) | 移动查询点，比较两种桶数下的访问次数、候选与命中 |
 
 **自测**　能定位竞争写入，区分组内同步和跨组依赖，并用小规模 CPU 结果验证算法。
 

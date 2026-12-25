@@ -183,4 +183,4 @@ void Step(uint3 id : SV_DispatchThreadID)
 
 测试脚本触发 Unity 按钮事件，检查组件停用和重新启用，使用相机离屏渲染 1440 × 810 和 540 × 960 两种布局。截图来自本次运行。另用 DXC 检查过“让中心格也参与计数”的着色器改法。播放验证覆盖随章原版场景，未覆盖练习改动、独立播放器、移动设备或其他图形 API。
 
-[上一章](15-GraphicsBuffer与原始数据访问.md) · [教程首页](../../README.md) · [第三篇计划](../StudyPlan.md)
+[上一章](15-GraphicsBuffer与原始数据访问.md) · [教程首页](../../README.md) · [下一章 · GPU 硬件与执行模型](../03-ParallelProgramming/17-GPU硬件与执行模型.md)

@@ -1,0 +1,17 @@
+#pragma kernel ScanStep
+
+StructuredBuffer<int> _Input;
+RWStructuredBuffer<int> _Output;
+int _Count, _Gap;
+
+[numthreads(4, 1, 1)]
+void ScanStep(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+
+    int total = _Input[i];
+    if (i >= (uint)_Gap)
+        total += _Input[i - (uint)_Gap];
+    _Output[i] = total;
+}

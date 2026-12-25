@@ -54,6 +54,24 @@
 
 **源码选读**　先在 [MinimalCompute 的 2022.3 分支](https://github.com/cinight/MinimalCompute/tree/2022.3) 中找同步与异步读取的调用位置，再对照本工程的 [ReadbackLab.cs](../Assets/ComputeShaderTutorial/02-Buffer/Chapter13/ReadbackLab.cs)，标出数据的申请者、请求发出位置和释放位置。接着读 [Catlike Coding 的 Compute Shaders](https://catlikecoding.com/unity/tutorials/basics/compute-shaders/)，观察怎样让绘制阶段使用 GPU 上保留的位置。
 
+## 学习第 17–25 章时
+
+先在场景里做一次预测，再读下面对应的图或 API 说明。GPU Gems 中的 CUDA 和早期图形着色器代码用于理解算法，工程中的 C# 绑定和 HLSL 入口以随章源码为准。
+
+| 章节 | 对照场景思考 | 推荐阅读 |
+| --- | --- | --- |
+| [17　执行模型](03-ParallelProgramming/17-GPU硬件与执行模型.md) | 线程组、波和通道分别描述什么？计时器包住了什么调用？ | [NVIDIA SIMT 执行模型](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html)、[HLSL 波宽](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/wavegetlanecount) 和 [Unity GPU Profiler](https://docs.unity3d.com/2022.3/Documentation/Manual/ProfilerGPU.html) |
+| [18　原子计数](03-ParallelProgramming/18-竞态条件与原子操作.md) | 哪次写入需要原子性？能否据此判断其他线程都已完成？ | [InterlockedAdd 的参数和同步限制](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/interlockedadd) |
+| [19　共享缓存](03-ParallelProgramming/19-groupshared共享内存.md) | 每组的缓存属于谁？组内编号怎样映射到缓存槽？ | [groupshared 声明](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-variable-syntax) 和 [SV_GroupIndex](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sv-groupindex) |
+| [20　同步](03-ParallelProgramming/20-内存屏障与线程同步.md) | 哪种依赖可以用组内会合解决，哪种要留给后续调度？ | [组内屏障](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/groupmemorybarrierwithgroupsync) 和 [Unity 资源依赖](https://docs.unity3d.com/cn/2022.3/ScriptReference/Rendering.GraphicsFence.html) |
+| [21　归约](03-ParallelProgramming/21-并行归约.md) | 能否把每轮都写回全局内存的版本改成先在组内求和？ | [NVIDIA 并行归约讲义（PDF）](https://developer.download.nvidia.com/assets/cuda/files/reduction.pdf) |
+| [22　前缀和](03-ParallelProgramming/22-并行前缀和.md) | 间距翻倍时，每项已经覆盖了多少个输入？ | [GPU Gems 3 第 39 章的扫描示意图](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda) |
+| [23　保序筛选](03-ParallelProgramming/23-流压缩.md) | 保留标记怎样变成无冲突的写入地址？ | [GPU Gems 3 第 39 章的流压缩应用](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda) 和 [GPU Gems 2 第 36 章](https://developer.nvidia.com/gpugems/gpugems2/part-iv-general-purpose-computation-gpus-primer/chapter-36-stream-reduction) |
+| [24　排序网络](03-ParallelProgramming/24-双调排序.md) | 为什么前几轮会故意比较出降序段？ | [GPU Gems 2 第 46 章的双调排序网络](https://developer.nvidia.com/gpugems/gpugems2/part-vi-simulation-and-numerical-algorithms/chapter-46-improved-gpu-sorting) |
+| [25　空间查询](03-ParallelProgramming/25-空间哈希.md) | 为什么桶变少时访问次数会增加，命中集合却应保持不变？ | [GPU Gems 3 第 32 章的空间划分](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda) 和 [InterlockedExchange](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/interlockedexchange) |
+
+**源码选读**　先对照 [ScanLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/ScanLab.compute) 和 [CompactLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/CompactLab.compute) 的扫描入口，跟踪一个下标怎样从求和变成写入位置。再到 [SpatialLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.compute) 找出每个点的桶头和下一个点如何连接。
+
 ## 随后续章节选读
 
 | 篇 | 资料 | 阅读重点 |

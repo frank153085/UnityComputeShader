@@ -1,0 +1,20 @@
+#pragma kernel Ordinary
+#pragma kernel Atomic
+
+RWStructuredBuffer<int> _Counter;
+int _Count;
+
+[numthreads(64, 1, 1)]
+void Ordinary(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    // 只用于展示冲突。多个线程可能读取同一个旧值，结果不可靠。
+    _Counter[0] = _Counter[0] + 1;
+}
+
+[numthreads(64, 1, 1)]
+void Atomic(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    InterlockedAdd(_Counter[0], 1);
+}

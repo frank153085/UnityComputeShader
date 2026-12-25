@@ -1,0 +1,20 @@
+#pragma kernel ComparePairs
+
+RWStructuredBuffer<int> _Values;
+int _Count, _Span, _Stride, _Descending;
+
+[numthreads(8, 1, 1)]
+void ComparePairs(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    uint j = i ^ (uint)_Stride;
+    // 每对位置只让下标较小的线程读写，其他线程直接退出。
+    if (j <= i || j >= (uint)_Count) return;
+
+    bool ascending = ((i & (uint)_Span) == 0) != (_Descending != 0);
+    int a = _Values[i];
+    int b = _Values[j];
+    _Values[i] = ascending ? min(a, b) : max(a, b);
+    _Values[j] = ascending ? max(a, b) : min(a, b);
+}

@@ -1,0 +1,50 @@
+#pragma kernel Mark
+#pragma kernel ScanStep
+#pragma kernel Scatter
+
+StructuredBuffer<int> _Values;
+RWStructuredBuffer<int> _Mask;
+StructuredBuffer<int> _Input;
+RWStructuredBuffer<int> _Output;
+StructuredBuffer<int> _Flags;
+StructuredBuffer<int> _Inclusive;
+RWStructuredBuffer<int> _Offsets;
+RWStructuredBuffer<int2> _Result;
+RWStructuredBuffer<int> _Length;
+int _Threshold, _Gap, _Count;
+
+[numthreads(4, 1, 1)]
+void Mark(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    _Mask[id.x] = _Values[id.x] >= _Threshold ? 1 : 0;
+}
+
+[numthreads(4, 1, 1)]
+void ScanStep(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+
+    int total = _Input[i];
+    if (i >= (uint)_Gap)
+        total += _Input[i - (uint)_Gap];
+    _Output[i] = total;
+}
+
+[numthreads(4, 1, 1)]
+void Scatter(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+
+    int inclusive = _Inclusive[i];
+    int target = inclusive - _Flags[i];
+    _Offsets[i] = target;
+    if (_Flags[i] == 1)
+        _Result[target] = int2(_Values[i], (int)i);
+
+    // 最后一项的包含式前缀等于命中总数，即使最后一项本身没有命中。
+    if (i + 1u == (uint)_Count)
+        _Length[0] = inclusive;
+}
