@@ -1,0 +1,54 @@
+#pragma kernel SelectItems
+#pragma kernel BuildGroups
+#pragma kernel Square4
+#pragma kernel Square8
+
+StructuredBuffer<int> _Values;
+AppendStructuredBuffer<uint> _Selected;
+ByteAddressBuffer _Length;
+RWBuffer<uint> _Args;
+StructuredBuffer<uint> _Indices;
+RWStructuredBuffer<int> _Squares;
+int _Count, _Threshold, _Width;
+
+[numthreads(8, 1, 1)]
+void SelectItems(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    // 重置本轮输出。零表示该位置未被后续计算写入。
+    _Squares[id.x] = 0;
+    if (_Values[id.x] >= _Threshold)
+        _Selected.Append(id.x);
+}
+
+[numthreads(1, 1, 1)]
+void BuildGroups(uint3 id : SV_DispatchThreadID)
+{
+    uint length = _Length.Load(0);
+    uint width = (uint)_Width;
+    // 空列表也发一组，所有线程都会在读取索引前退出。
+    uint groups = max(1u, (length + width - 1u) / width);
+    _Args[0] = groups;
+    _Args[1] = 1u;
+    _Args[2] = 1u;
+}
+
+void Square(uint slot)
+{
+    if (slot >= _Length.Load(0)) return;
+    uint original = _Indices[slot];
+    int value = _Values[original];
+    _Squares[original] = value * value;
+}
+
+[numthreads(4, 1, 1)]
+void Square4(uint3 id : SV_DispatchThreadID)
+{
+    Square(id.x);
+}
+
+[numthreads(8, 1, 1)]
+void Square8(uint3 id : SV_DispatchThreadID)
+{
+    Square(id.x);
+}

@@ -2,7 +2,7 @@
 
 第一次学 Compute Shader，先试着回答一个问题。**点击一次按钮后，谁给一张 512 × 512 纹理上的每个像素换了颜色？**
 
-[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [第三篇 · GPU 并行编程](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
+[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [第三篇 · GPU 并行编程](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) · [第四篇 · GPU 图形渲染](Docs/04-GPURendering/26-计算与渲染Shader协作.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
 
 ## 先运行，再读源码
 
@@ -13,7 +13,7 @@
 
 ## 可运行章节
 
-前三篇 01–25 章已完成。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
+已完成第 01–32 章。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
 
 ### 第一篇　Compute Shader 入门
 
@@ -64,5 +64,21 @@
 | [25　Spatial Hash 空间哈希](Docs/03-ParallelProgramming/25-空间哈希.md) | 移动查询点，比较两种桶数下的访问次数、候选与命中 | [Chapter25.unity](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/Chapter25.unity) | [C#](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.cs) · [HLSL](Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.compute) |
 
 第三篇用小规模数据和同步回读显示中间结果。第 17 章区分提交和回读的 CPU 耗时，第 18 章特意保留有竞态的普通写入作为对照。运行时优先核对结果，耗时和竞态读数可能与截图不同。
+
+### 第四篇　GPU 图形渲染
+
+第 26–29 章先从一个顶点跟到一整批实例，再拆开彩带看三角形如何连接。第 30–32 章把绘制和调度命令排在一起，比较哪些字段能直接接收 GPU 计数，哪些字段要先换算成线程组数。
+
+| 章节 | 动手做什么 | 场景 | 核心源码 |
+| --- | --- | --- | --- |
+| [26　计算与渲染 Shader 协作](Docs/04-GPURendering/26-计算与渲染Shader协作.md) | 让计算着色器写位置，顶点着色器直接读取，驱动动态波面 | [Chapter26.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter26/Chapter26.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter26/WaveField.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter26/WaveField.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter26/WaveField.shader) |
+| [27　GPU Instancing](Docs/04-GPURendering/27-GPUInstancing.md) | 用 289 个立方体比较逐个提交与分批实例化 | [Chapter27.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter27/Chapter27.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter27/InstanceGrid.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter27/InstanceGrid.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter27/InstanceGrid.shader) |
+| [28　SV_VertexID 与 SV_InstanceID](Docs/04-GPURendering/28-顶点与实例编号.md) | 给三角形按顶点或实例着色，追踪同一个角 | [Chapter28.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter28/Chapter28.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter28/VertexIds.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter28/VertexIds.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter28/VertexIds.shader) |
+| [29　DrawProcedural](Docs/04-GPURendering/29-DrawProcedural.md) | 从顶点缓冲区与索引表绘制螺旋彩带，叠加三角网格 | [Chapter29.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter29/Chapter29.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter29/RibbonDraw.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter29/RibbonDraw.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter29/RibbonDraw.shader) |
+| [30　Indirect Arguments 间接绘制参数](Docs/04-GPURendering/30-间接绘制参数.md) | 筛选花瓣，把 GPU 计数器写入四字段绘制命令 | [Chapter30.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/Chapter30.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/DrawArgs.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/DrawArgs.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/DrawArgs.shader) |
+| [31　DrawMeshInstancedIndirect](Docs/04-GPURendering/31-DrawMeshInstancedIndirect.md) | 间接绘制立方体方阵，移动整批包围盒观察剔除 | [Chapter31.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/Chapter31.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/MeshBounds.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/MeshBounds.compute) · [渲染](Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/MeshBounds.shader) |
+| [32　DispatchIndirect 间接调度](Docs/04-GPURendering/32-DispatchIndirect.md) | 由筛选数量生成下一轮组数，对照按需和全量调度 | [Chapter32.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/Chapter32.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.compute) |
+
+第 26–31 章共用[预览相机与渲染循环](Assets/ComputeShaderTutorial/Common/RenderLesson.cs)，在 URP 中以程序生成的数据和 Unity 内建立方体完成绘制，无需下载素材。第 30–32 章还要求设备支持间接参数缓冲区。第 32 章用[数据面板](Assets/ComputeShaderTutorial/Common/LessonBoard.cs)展示线程与计算结果。第 33 章 GPU 粒子系统留作本篇阶段实践。
 
 后续章节按[教学计划](Docs/StudyPlan.md)更新。原有 `SampleScene` 与构建场景列表保留，教学场景请从上面的入口单独打开。

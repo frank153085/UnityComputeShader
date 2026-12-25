@@ -14,12 +14,12 @@
 | 2 | 05–08 | 参数、纹理、多阶段图像处理 | 已完成并验证 |
 | 3 | 09–16 | GPU 数据管理 | 已完成并验证 |
 | 4 | 17–25 | 线程协作与并行算法 | 已完成并验证 |
-| 5 | 26–33 | GPU 绘制与粒子系统 | 待编写 |
+| 5 | 26–33 | GPU 绘制与粒子系统 | 26–32 已完成并验证，33 待编写 |
 | 6 | 34–41 | GPU 剔除、LOD 与草地 | 待编写 |
 | 7 | 42–47 | 独立选修项目 | 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　25 / 54 章。前三篇已完成。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 25 个独立场景。各章末尾记录了验证环境和结果。
+**当前交付**　32 / 54 章。前三篇已完成，第四篇已写到间接调度。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 32 个独立场景。各章末尾记录了验证环境和结果。
 
 - 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
 - 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
@@ -46,6 +46,13 @@
 - 第 23 章　[正文](03-ParallelProgramming/23-流压缩.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/Chapter23.unity) · [练习答案](Exercises/23.md)
 - 第 24 章　[正文](03-ParallelProgramming/24-双调排序.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter24/Chapter24.unity) · [练习答案](Exercises/24.md)
 - 第 25 章　[正文](03-ParallelProgramming/25-空间哈希.md) · [场景](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/Chapter25.unity) · [练习答案](Exercises/25.md)
+- 第 26 章　[正文](04-GPURendering/26-计算与渲染Shader协作.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter26/Chapter26.unity) · [练习答案](Exercises/26.md)
+- 第 27 章　[正文](04-GPURendering/27-GPUInstancing.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter27/Chapter27.unity) · [练习答案](Exercises/27.md)
+- 第 28 章　[正文](04-GPURendering/28-顶点与实例编号.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter28/Chapter28.unity) · [练习答案](Exercises/28.md)
+- 第 29 章　[正文](04-GPURendering/29-DrawProcedural.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter29/Chapter29.unity) · [练习答案](Exercises/29.md)
+- 第 30 章　[正文](04-GPURendering/30-间接绘制参数.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/Chapter30.unity) · [练习答案](Exercises/30.md)
+- 第 31 章　[正文](04-GPURendering/31-DrawMeshInstancedIndirect.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/Chapter31.unity) · [练习答案](Exercises/31.md)
+- 第 32 章　[正文](04-GPURendering/32-DispatchIndirect.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/Chapter32.unity) · [练习答案](Exercises/32.md)
 
 **第一篇复习**　03–05 章先算有多少组、每个线程在哪，再决定要写什么颜色。06–08 章沿用同一张 257 × 257 的测试图，从逐像素滤镜过渡到多次调度和邻域读取。共用的[纹理与调度代码](../Assets/ComputeShaderTutorial/Common/ComputeLesson.cs)和[界面代码](../Assets/ComputeShaderTutorial/Common/LessonView.cs)放在 `Common/` 中。
 
@@ -53,7 +60,9 @@
 
 **第三篇复习**　17–20 章先标出每个线程写入的地址，区分独占、原子更新、组内同步与跨组依赖。21–23 章对照归约、扫描与压缩，手算重复值在输出中的位置。24–25 章用 CPU 对照检查每轮比较和每个候选点。可用[第 25 章的篇末自测](03-ParallelProgramming/25-空间哈希.md)串起这些概念。
 
-**下一章的衔接**　26 进入 GPU 图形渲染。沿用第 10 章的位置更新和第 15 章的顶点数据思路，让计算着色器写位置，渲染着色器直接读取同一份缓冲区。先检查数据布局和绘制数量，再观察画面。
+**第四篇复习**　26–29 章沿着一个顶点追踪计算、缓冲区和绘制的对应关系。30–32 章对照四字段非索引绘制、五字段网格绘制与三字段计算调度。重点看 [CopyCount 写入的字节偏移](04-GPURendering/30-间接绘制参数.md)和[命中数换算为组数](04-GPURendering/32-DispatchIndirect.md)的区别。
+
+**下一章的衔接**　第 33 章用 GPU 粒子系统串起生成、更新、消亡与绘制。先用固定数量验证粒子状态和渲染位置，再让当前存活数决定调度和绘制规模。可从[第 32 章自测第 3 题](Exercises/32.md)继续。
 
 ## 第一篇　Compute Shader 入门
 
@@ -105,13 +114,13 @@
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
-| 26 | 计算与渲染 Shader 协作 | 用同一份位置数据驱动物体运动 |
-| 27 | GPU Instancing | 批量绘制立方体，比较提交次数 |
-| 28 | SV_VertexID 与 SV_InstanceID | 分别按顶点编号和实例编号着色 |
-| 29 | DrawProcedural | 用索引和缓冲区生成几何图形 |
-| 30 | Indirect Arguments | 显示间接参数各字段，让 GPU 改变绘制数量 |
-| 31 | DrawMeshInstancedIndirect | 批量绘制网格实例，检查绘制边界 |
-| 32 | DispatchIndirect | 让前一阶段的筛选结果决定下一次调度规模 |
+| 26 | [计算与渲染 Shader 协作](04-GPURendering/26-计算与渲染Shader协作.md) | 让计算着色器写位置，顶点着色器直接读取，驱动动态波面 |
+| 27 | [GPU Instancing](04-GPURendering/27-GPUInstancing.md) | 用 289 个立方体比较逐个提交与分批实例化 |
+| 28 | [SV_VertexID 与 SV_InstanceID](04-GPURendering/28-顶点与实例编号.md) | 给三角形按顶点或实例着色，追踪同一个角 |
+| 29 | [DrawProcedural](04-GPURendering/29-DrawProcedural.md) | 从顶点缓冲区与索引表绘制螺旋彩带，叠加三角网格 |
+| 30 | [Indirect Arguments 间接绘制参数](04-GPURendering/30-间接绘制参数.md) | 筛选花瓣，把 GPU 计数器写入四字段绘制命令 |
+| 31 | [DrawMeshInstancedIndirect](04-GPURendering/31-DrawMeshInstancedIndirect.md) | 间接绘制立方体方阵，移动整批包围盒观察剔除 |
+| 32 | [DispatchIndirect 间接调度](04-GPURendering/32-DispatchIndirect.md) | 由筛选数量生成下一轮组数，对照按需和全量调度 |
 | 33 | 阶段实践 · GPU 粒子系统 | 调整发射率，观察生成、更新、消亡与绘制 |
 
 **自测**　能画出从模拟数据到实例绘制的路径，并让 GPU 决定有效实例数。

@@ -1,0 +1,15 @@
+#pragma kernel Layout
+
+RWStructuredBuffer<float4> _Cells;
+int _Count, _Side;
+
+[numthreads(8, 1, 1)]
+void Layout(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    uint2 cell = uint2(id.x % (uint)_Side, id.x / (uint)_Side);
+    float size = 10.0 / _Side;
+    float2 center = (float2(cell) + 0.5) * size - 5.0;
+    // xy 为中心，z 为宽度，w 为高度。坐标单位与正交相机一致。
+    _Cells[id.x] = float4(center, size * 0.84, size * 0.74);
+}

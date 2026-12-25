@@ -1,0 +1,17 @@
+#pragma kernel Wave
+
+RWStructuredBuffer<float4> _Positions;
+int _Count, _Side, _Pattern;
+float _Amplitude, _Phase;
+
+[numthreads(64, 1, 1)]
+void Wave(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    float2 cell = float2(i % (uint)_Side, i / (uint)_Side);
+    float2 xz = (cell - 0.5 * (_Side - 1)) * 0.5;
+    float distanceAlongWave = _Pattern == 0 ? length(xz) : dot(xz, float2(0.8, 0.6));
+    float y = _Amplitude * cos(1.35 * distanceAlongWave - _Phase);
+    _Positions[i] = float4(xz.x, y, xz.y, 1.0);
+}

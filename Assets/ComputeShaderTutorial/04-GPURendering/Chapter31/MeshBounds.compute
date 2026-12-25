@@ -1,0 +1,21 @@
+#pragma kernel BuildColumns
+
+RWStructuredBuffer<float4> _Columns;
+int _Side, _Profile, _Count;
+
+[numthreads(64, 1, 1)]
+void BuildColumns(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    uint2 cell = uint2(id.x % (uint)_Side, id.x / (uint)_Side);
+    float stepSize = 6.0 / _Side;
+    float2 p = (float2(cell) + 0.5) * stepSize - 3.0;
+    float r = length(p);
+    float t = saturate(1.0 - abs(r - 1.9) / 1.25);
+    if (_Profile == 1) t = saturate(1.0 - r / 3.0);
+    if (_Profile == 2) t = saturate(1.0 - length(float2(abs(p.x) - 1.45, p.y)) / 1.85);
+
+    float height = 0.16 + 2.1 * t;
+    // 世界空间水平中心 x、z，柱高，柱宽。柱底都位于 y = 0。
+    _Columns[id.x] = float4(p, height, stepSize * 0.91);
+}

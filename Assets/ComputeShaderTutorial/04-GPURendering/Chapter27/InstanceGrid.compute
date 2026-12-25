@@ -1,0 +1,19 @@
+#pragma kernel Paint
+
+RWStructuredBuffer<float4> _Colors;
+int _Count, _Side;
+
+[numthreads(64, 1, 1)]
+void Paint(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    float2 cell = float2(i % (uint)_Side, i / (uint)_Side);
+    float center = 0.5 * (_Side - 1);
+    float2 delta = abs(cell - center);
+    float ring = max(delta.x, delta.y);
+    float t = 1.0 - ring / center;
+    float3 color = lerp(float3(0.04, 0.16, 0.62), float3(0.04, 0.91, 0.65), t);
+    if (ring <= 1.0) color = float3(1.0, 0.55, 0.08);
+    _Colors[i] = float4(color, 1.0);
+}

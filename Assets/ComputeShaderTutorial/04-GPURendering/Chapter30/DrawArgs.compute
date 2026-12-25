@@ -1,0 +1,21 @@
+#pragma kernel SelectPetals
+
+AppendStructuredBuffer<float4> _Selected;
+int _Count, _PerRing, _Filter;
+
+[numthreads(64, 1, 1)]
+void SelectPetals(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    uint ring = id.x / (uint)_PerRing;
+    uint slot = id.x % (uint)_PerRing;
+    if (_Filter == 1 && ring % 2u != 0u) return;
+    if (_Filter == 2 && ring != 7u) return;
+    if (_Filter == 3) return;
+
+    // 保存几何信息，不依赖线程到达 Append 的先后顺序。
+    float a = slot * (6.2831853 / _PerRing) + ring * 0.075;
+    float radius = 0.66 + 0.53 * ring;
+    float2 center = float2(cos(a), sin(a)) * radius;
+    _Selected.Append(float4(center, a, (float)ring));
+}

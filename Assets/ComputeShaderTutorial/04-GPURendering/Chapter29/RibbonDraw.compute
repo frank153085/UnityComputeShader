@@ -1,0 +1,20 @@
+#pragma kernel BuildRibbon
+
+RWStructuredBuffer<float4> _Vertices;
+int _Count, _Segments, _Turns;
+
+[numthreads(32, 1, 1)]
+void BuildRibbon(uint3 id : SV_DispatchThreadID)
+{
+    uint s = id.x;
+    if (s >= (uint)_Count) return;
+
+    float t = s / (float)_Segments;
+    float angle = 6.2831853 * _Turns * t;
+    float2 dir = float2(cos(angle), sin(angle));
+    float radius = lerp(0.75, 4.15, t);
+
+    // xy 是世界平面坐标，z 沿长度从 0 增至 1，w 区分内外侧。
+    _Vertices[2u * s]      = float4(dir * (radius - 0.45), t, 0);
+    _Vertices[2u * s + 1u] = float4(dir * (radius + 0.45), t, 1);
+}

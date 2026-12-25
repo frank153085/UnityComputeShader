@@ -72,6 +72,22 @@
 
 **源码选读**　先对照 [ScanLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter22/ScanLab.compute) 和 [CompactLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter23/CompactLab.compute) 的扫描入口，跟踪一个下标怎样从求和变成写入位置。再到 [SpatialLab.compute](../Assets/ComputeShaderTutorial/03-ParallelProgramming/Chapter25/SpatialLab.compute) 找出每个点的桶头和下一个点如何连接。
 
+## 学习第 26–32 章时
+
+先看 [RenderLesson.cs](../Assets/ComputeShaderTutorial/Common/RenderLesson.cs) 中的预览相机，再打开各章的 `RenderFrame()` 看提交了什么。第 32 章回到计算阶段，打开 `GroupArgs.Run()`，从第一条筛选命令追到最后一次回读。
+
+| 章节 | 对照场景思考 | 推荐阅读 |
+| --- | --- | --- |
+| [26　计算与渲染](04-GPURendering/26-计算与渲染Shader协作.md) | 两个入口的同名变量怎样指向同一块缓冲区？ | [计算入口绑定](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeShader.SetBuffer.html)、[材质绑定](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Material.SetBuffer.html) 与 [Camera.Render](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Camera.Render.html) |
+| [27　实例化](04-GPURendering/27-GPUInstancing.md) | 每批上限会怎样影响提交次数？ | [DrawMeshInstanced](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.DrawMeshInstanced.html)、[RenderMeshInstanced](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.RenderMeshInstanced.html) 和 [Frame Debugger](https://docs.unity3d.com/2022.3/Documentation/Manual/FrameDebugger.html) |
+| [28　两个编号](04-GPURendering/28-顶点与实例编号.md) | 哪个编号选择格子，哪个编号选择三角形的角？ | [Microsoft 的系统值语义](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-semantics) 与 [顶点、实例编号](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-input-assembler-stage-using) |
+| [29　程序化绘制](04-GPURendering/29-DrawProcedural.md) | 8 段彩带为何有 18 个顶点却提交 48 个索引？ | [DrawProcedural 的两种重载](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.DrawProcedural.html) 和 [索引缓冲区](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GraphicsBuffer.Target.Index.html) |
+| [30　间接绘制参数](04-GPURendering/30-间接绘制参数.md) | 复制计数时为什么要跳过 4 字节？ | [非索引间接绘制](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.DrawProceduralIndirect.html) 与 [CopyCount](https://docs.unity3d.com/cn/2022.3/ScriptReference/ComputeBuffer.CopyCount.html) |
+| [31　整批边界](04-GPURendering/31-DrawMeshInstancedIndirect.md) | 包围盒的尺寸改变，实例的位置会跟着变吗？ | [网格间接绘制](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.DrawMeshInstancedIndirect.html) 与 [Bounds.size](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Bounds-size.html) |
+| [32　间接调度](04-GPURendering/32-DispatchIndirect.md) | 筛选出 9 项，为什么参数的第一个数可能是 2？ | [DispatchIndirect](https://docs.unity3d.com/cn/2022.3/ScriptReference/ComputeShader.DispatchIndirect.html)、[参数缓冲区类型](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBufferType.IndirectArguments.html) 与 [目标入口的组尺寸](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeShader.GetKernelThreadGroupSizes.html) |
+
+**源码选读**　并排打开 [DrawArgs.cs](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/DrawArgs.cs) 和 [GroupArgs.cs](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.cs)，搜索 `CopyCount`，标出目标缓冲区和字节偏移。再看 [MinimalCompute 的 2022.3 分支](https://github.com/cinight/MinimalCompute/tree/2022.3) 中的粒子绘制示例，找出粒子数量由哪一步决定，为第 33 章做准备。
+
 ## 随后续章节选读
 
 | 篇 | 资料 | 阅读重点 |
