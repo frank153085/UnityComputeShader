@@ -2,7 +2,7 @@
 
 第一次学 Compute Shader，先试着回答一个问题。**点击一次按钮后，谁给一张 512 × 512 纹理上的每个像素换了颜色？**
 
-[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [第三篇 · GPU 并行编程](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) · [第四篇 · GPU 图形渲染](Docs/04-GPURendering/26-计算与渲染Shader协作.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
+[从第 01 章开始](Docs/01-Basics/01-初识ComputeShader.md) · [第一篇实践 · 高斯模糊](Docs/01-Basics/08-高斯模糊图像处理器.md) · [第二篇 · GPU 数据管理](Docs/02-Buffer/09-初识ComputeBuffer.md) · [第三篇 · GPU 并行编程](Docs/03-ParallelProgramming/17-GPU硬件与执行模型.md) · [第四篇 · GPU 图形渲染](Docs/04-GPURendering/26-计算与渲染Shader协作.md) · [第五篇 · GPU 驱动渲染](Docs/05-GPUDriven/34-GPU驱动渲染原理.md) · [第六篇 · Boids 鸟群](Docs/06-Applications/42-Boids鸟群.md) · [GPU 光线追踪](Docs/06-Applications/47-GPU光线追踪.md) · [54 章学习计划与编写进度](Docs/StudyPlan.md) · [术语表](Docs/Glossary.md) · [学习资料与项目](Docs/References.md)
 
 ## 先运行，再读源码
 
@@ -13,7 +13,7 @@
 
 ## 可运行章节
 
-已完成第 01–32 章。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
+已完成 **42 / 54 章**，包括第 01–32、34–42 和 47 章。每章都有独立场景、运行截图、练习和参考答案。切换章节前先停止播放。
 
 ### 第一篇　Compute Shader 入门
 
@@ -80,5 +80,31 @@
 | [32　DispatchIndirect 间接调度](Docs/04-GPURendering/32-DispatchIndirect.md) | 由筛选数量生成下一轮组数，对照按需和全量调度 | [Chapter32.unity](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/Chapter32.unity) | [C#](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.cs) · [计算](Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.compute) |
 
 第 26–31 章共用[预览相机与渲染循环](Assets/ComputeShaderTutorial/Common/RenderLesson.cs)，在 URP 中以程序生成的数据和 Unity 内建立方体完成绘制，无需下载素材。第 30–32 章还要求设备支持间接参数缓冲区。第 32 章用[数据面板](Assets/ComputeShaderTutorial/Common/LessonBoard.cs)展示线程与计算结果。第 33 章 GPU 粒子系统留作本篇阶段实践。
+
+### 第五篇　GPU 驱动渲染
+
+学完第 32 章即可从第 34 章开始。先在全量绘制下记录规模，再分别验证距离、视锥、LOD 和遮挡判断。最后把这些数据与真实的绘制顺序、草地网格的开销联系起来。
+
+| 章节 | 动手做什么 | 场景 | 核心源码 |
+| --- | --- | --- | --- |
+| [34　GPU 驱动渲染原理](Docs/05-GPUDriven/34-GPU驱动渲染原理.md) | 切换方阵规模和波形，记录全量绘制基线 | [Chapter34.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter34/Chapter34.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter34/FullDraw.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter34/FullDraw.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter34/FullDraw.shader) |
+| [35　距离剔除](Docs/05-GPUDriven/35-距离剔除.md) | 移动筛选中心，检查圆周上的晶体能否保留 | [Chapter35.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/Chapter35.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/DistanceCull.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/DistanceCull.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/DistanceCull.shader) |
+| [36　视锥剔除](Docs/05-GPUDriven/36-视锥剔除.md) | 对照俯视图与测试相机，观察跨越视锥边界的包围球 | [Chapter36.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter36/Chapter36.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter36/FrustumCull.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter36/FrustumCull.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter36/FrustumCull.shader) |
+| [37　GPU LOD 选择](Docs/05-GPUDriven/37-GPULOD选择.md) | 调整分级距离，核对三种网格的实例数和三角形数 | [Chapter37.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/Chapter37.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/ChooseLod.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/ChooseLod.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/ChooseLod.shader) |
+| [38　Hi-Z 深度金字塔](Docs/05-GPUDriven/38-HiZ深度金字塔.md) | 逐级检查深度归约，切换正向和反向深度 | [Chapter38.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter38/Chapter38.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter38/DepthPyramid.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter38/DepthPyramid.compute) |
+| [39　遮挡剔除](Docs/05-GPUDriven/39-遮挡剔除.md) | 移动遮挡墙，对照剔除前后的画面和提交数量 | [Chapter39.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/Chapter39.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/OcclusionCull.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/OcclusionCull.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/OcclusionCull.shader) |
+| [40　URP Renderer Feature 集成](Docs/05-GPUDriven/40-URPRendererFeature集成.md) | 移动着色时机，对比同一帧的阶段快照和最终纹理 | [Chapter40.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter40/Chapter40.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter40/FeatureLab.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter40/FeatureLab.compute) · [Feature](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter40/MapFeature.cs) |
+| [41　阶段实践 · GPU 草地](Docs/05-GPUDriven/41-GPU草地.md) | 切换剔除和 LOD，核算草叶三角形数，观察叶尖随风摆动 | [Chapter41.unity](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/Chapter41.unity) | [C#](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/GrassField.cs) · [计算](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/GrassField.compute) · [渲染](Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/GrassField.shader) |
+
+第 34–37、39、41 章需要间接绘制支持。第 40 章运行时会临时切换当前画质级别的 URP 管线，请单独打开该场景并保持画质级别不变。停用组件时恢复原管线。第 41 章单独运行，无需手动安装 Renderer Feature。
+
+### 第六篇　综合应用实践（选修）
+
+两个项目可独立学习。想了解多个对象如何彼此影响，从鸟群开始。想看一个像素怎样累积成图，从光线追踪开始。场景所需的几何和数据均由代码生成，无需下载额外素材。
+
+| 章节 | 动手做什么 | 场景 | 核心源码 |
+| --- | --- | --- | --- |
+| [42　Boids 鸟群](Docs/06-Applications/42-Boids鸟群.md) | 单步跟踪 0 号鸟，分别调整分离、对齐和聚集权重 | [Chapter42.unity](Assets/ComputeShaderTutorial/06-Applications/Chapter42/Chapter42.unity) | [C#](Assets/ComputeShaderTutorial/06-Applications/Chapter42/BoidLab.cs) · [计算](Assets/ComputeShaderTutorial/06-Applications/Chapter42/BoidLab.compute) · [渲染](Assets/ComputeShaderTutorial/06-Applications/Chapter42/BoidLab.shader) |
+| [47　GPU 光线追踪](Docs/06-Applications/47-GPU光线追踪.md) | 追踪阴影和反射，对比 1、16、64 次采样及相机转动后的重置 | [Chapter47.unity](Assets/ComputeShaderTutorial/06-Applications/Chapter47/Chapter47.unity) | [C#](Assets/ComputeShaderTutorial/06-Applications/Chapter47/RayLab.cs) · [计算](Assets/ComputeShaderTutorial/06-Applications/Chapter47/RayLab.compute) |
 
 后续章节按[教学计划](Docs/StudyPlan.md)更新。原有 `SampleScene` 与构建场景列表保留，教学场景请从上面的入口单独打开。

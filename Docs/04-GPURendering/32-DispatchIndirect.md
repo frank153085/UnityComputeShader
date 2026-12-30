@@ -257,4 +257,4 @@ C# 仍然负责按顺序提交命令。GPU 可以在执行时决定下一轮的�
 
 通过 Unity 按钮事件验证交互，检查资源释放和组件重新启用。以 1440 × 810 和 540 × 960 两种布局离屏渲染，截图来自原版场景。播放验证覆盖原版及上述改码实验，未覆盖其他练习、独立播放器、移动设备或其他图形 API。
 
-[上一章](31-DrawMeshInstancedIndirect.md) · [教程首页](../../README.md) · [第 33 章计划](../StudyPlan.md)
+[上一章](31-DrawMeshInstancedIndirect.md) · [教程首页](../../README.md) · [第 33 章计划](../StudyPlan.md) · [进入第五篇 · GPU 驱动渲染原理](../05-GPUDriven/34-GPU驱动渲染原理.md)

@@ -1,0 +1,170 @@
+#pragma kernel Trace
+
+RWStructuredBuffer<float4> _History;
+RWTexture2D<float4> _Picture;
+float3 _Eye, _Forward, _Right, _Up;
+int _Side, _Mode, _Sample;
+
+static const float Epsilon = 0.001;
+static const float Far = 1000.0;
+// 世界坐标球心 xyz 和半径 w。每只球都与地面相切。
+static const float4 Spheres[4] = {
+    float4(-1.15, 1.18,  0.18, 1.18),
+    float4( 1.05, 0.91, -0.55, 0.91),
+    float4( 1.87, 0.60,  1.00, 0.60),
+    float4(-0.35, 0.38, -1.60, 0.38)
+};
+// rgb 漫反射色，a 为镜面混合权重。
+static const float4 Surfaces[4] = {
+    float4(0.96, 0.21, 0.065, 0.14),
+    float4(0.36, 0.56, 0.70,  0.88),
+    float4(0.04, 0.63, 0.56,  0.22),
+    float4(0.97, 0.55, 0.06,  0.38)
+};
+
+// dir 已归一化，二次方程可写成 t*t + 2*b*t + c = 0。
+float SphereHit(float3 origin, float3 dir, float4 sphere)
+{
+    float3 oc = origin - sphere.xyz;
+    float b = dot(oc, dir);
+    float c = dot(oc, oc) - sphere.w * sphere.w;
+    float h = b * b - c;
+    if (h < 0) return Far;
+    float s = sqrt(h);
+    if (-b - s > Epsilon) return -b - s;
+    if (-b + s > Epsilon) return -b + s;
+    return Far;
+}
+
+float Closest(float3 origin, float3 dir, out int objectId)
+{
+    float t = Far;
+    objectId = -1;
+    if (dir.y < -0.00001)
+    {
+        float plane = -origin.y / dir.y;
+        if (plane > Epsilon && plane < t)
+        {
+            t = plane;
+            objectId = 4;
+        }
+    }
+    [unroll]
+    for (int i = 0; i < 4; i++)
+    {
+        float hit = SphereHit(origin, dir, Spheres[i]);
+        if (hit < t)
+        {
+            objectId = i;
+            t = hit;
+        }
+    }
+    return t;
+}
+
+float3 Sky(float3 dir)
+{
+    float blend = saturate(dir.y * 1.8);
+    float3 sky = lerp(float3(1.52, 0.95, 0.68), float3(0.085, 0.22, 0.52), sqrt(blend));
+    float glow = saturate(dot(dir, normalize(float3(-0.35, 0.22, 1.0))));
+    return sky + float3(2.4, 1.7, 0.85) * pow(glow, 60);
+}
+
+// 向矩形光源上本次选中的点发出阴影光线，只考虑该点之前的遮挡。
+float Visibility(float3 start, float3 lightPoint)
+{
+    float3 ray = lightPoint - start;
+    float limit = length(ray);
+    float3 dir = ray / limit;
+    [unroll]
+    for (int i = 0; i < 4; i++)
+        if (SphereHit(start, dir, Spheres[i]) < limit) return 0;
+    return 1;
+}
+
+float3 Radiance(float3 origin, float3 dir, float3 lightPoint)
+{
+    float3 result = 0;
+    float weight = 1;
+    [loop]
+    for (int bounce = 0; bounce < 2; bounce++)
+    {
+        int id;
+        float t = Closest(origin, dir, id);
+        if (id < 0)
+        {
+            result += weight * Sky(dir);
+            break;
+        }
+
+        float3 p = origin + t * dir;
+        float3 normal;
+        float4 surface;
+        if (id == 4)
+        {
+            normal = float3(0, 1, 0);
+            float2 tile = floor(p.xz * 0.85);
+            float checker = frac(0.5 * (tile.x + tile.y)) * 2;
+            surface = float4(lerp(float3(0.095, 0.155, 0.25), float3(0.24, 0.32, 0.42), checker), 0.06);
+        }
+        else
+        {
+            normal = normalize(p - Spheres[id].xyz);
+            surface = Surfaces[id];
+        }
+
+        float3 start = p + normal * Epsilon;
+        float3 toLight = lightPoint - p;
+        float3 L = normalize(toLight);
+        float cosine = saturate(dot(normal, L));
+        float visible = _Mode == 0 ? 1.0 : Visibility(start, lightPoint);
+        float3 ambient = lerp(float3(0.065,0.04,0.04), float3(0.25,0.36,0.58), normal.y * 0.5 + 0.5);
+        float3 direct = float3(1.0, 0.88, 0.71) * (49.0 / dot(toLight, toLight));
+        float3 shaded = surface.rgb * (ambient + cosine * visible * direct);
+        float3 reflected = reflect(dir, normal);
+        float shine = pow(saturate(dot(reflected, L)), 90);
+        if (id != 4 && cosine > 0) shaded += visible * direct * shine * 1.8;
+
+        // 最远处向天际线淡出，减轻细密格子的闪烁。
+        if (id == 4) shaded = lerp(shaded, Sky(dir), smoothstep(12.0, 42.0, t));
+        float mirror = _Mode == 2 && bounce == 0 ? surface.a : 0;
+        result += weight * (1 - mirror) * shaded;
+        if (mirror <= 0) break;
+        weight *= mirror;
+        origin = start;
+        dir = reflected;
+    }
+    return result;
+}
+
+// 逐像素打散采样起点。随后用不同的步长覆盖像素和光源。
+float2 Offset(float2 pixel)
+{
+    float2 phase = float2(dot(pixel, float2(0.06711056, 0.00583715)),
+                          dot(pixel, float2(0.01342169, 0.07389543)));
+    return frac(52.982 * frac(phase));
+}
+
+[numthreads(8, 8, 1)]
+void Trace(uint3 id : SV_DispatchThreadID)
+{
+    if (any(id.xy >= (uint)_Side)) return;
+    uint index = id.y * (uint)_Side + id.x;
+    float2 jitter = frac(Offset(id.xy) + _Sample * float2(0.75487767, 0.56984029));
+    float2 lightUV = frac(Offset(id.yx + 37) + _Sample * float2(0.438579, 0.328173));
+
+    float2 screen = (id.xy + jitter) * (2.0 / _Side) - 1.0;
+    float3 dir = normalize(_Forward + 0.4 * (screen.x * _Right + screen.y * _Up));
+    float3 lightPoint = float3(-3.2, 5.8, -3.0) + float3(lightUV.x - 0.5, 0, lightUV.y - 0.5) * 2.3;
+    float3 sampleColor = Radiance(_Eye, dir, lightPoint);
+
+    float3 mean = sampleColor;
+    if (_Sample > 0)
+    {
+        float3 previous = _History[index].rgb;
+        mean = previous + (sampleColor - previous) / (_Sample + 1.0);
+    }
+    _History[index] = float4(mean, _Sample + 1.0);
+    // 在线性空间保留均值，只对显示副本做色调映射。
+    _Picture[id.xy] = float4(mean / (1.0 + mean), 1);
+}

@@ -1,0 +1,46 @@
+#pragma kernel BuildDepth
+#pragma kernel Cull
+#define BUILD_HIZ
+#include "../DepthCommon.hlsl"
+
+StructuredBuffer<float4> _Objects;
+StructuredBuffer<float> _Pyramid;
+AppendStructuredBuffer<uint> _Visible;
+int _Mode, _CullEnabled, _Count;
+
+[numthreads(32, 1, 1)]
+void Cull(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    if (_CullEnabled == 0)
+    {
+        _Visible.Append(i);
+        return;
+    }
+
+    // 数据为左下角格子、正方形边长和到相机的归一化距离。
+    float4 item = _Objects[i];
+    int size = (int)item.z;
+    int level = _Mode == 0 ? 0 : firstbithigh((uint)size);
+    if (_Mode == 2) level++;
+
+    int width = 16, start = 0;
+    for (int l = 0; l < level; l++)
+    {
+        start += width * width;
+        width >>= 1;
+    }
+
+    int2 origin = (int2)item.xy;
+    int2 lo = origin >> level;
+    int2 hi = (origin + size - 1) >> level;
+    float farthest = 0.0;
+    for (int y = lo.y; y <= hi.y; y++)
+    for (int x = lo.x; x <= hi.x; x++)
+        farthest = max(farthest, _Pyramid[start + y * width + x]);
+
+    // 本章采用正向深度。不能证明完全被挡住时，一律保留。
+    if (item.w <= farthest)
+        _Visible.Append(i);
+}

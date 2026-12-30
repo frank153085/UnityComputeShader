@@ -1,0 +1,17 @@
+#pragma kernel BuildAll
+
+RWStructuredBuffer<float4> _Gems;
+AppendStructuredBuffer<uint> _Visible;
+int _Count, _Side, _Phase;
+
+[numthreads(64, 1, 1)]
+void BuildAll(uint3 tid : SV_DispatchThreadID)
+{
+    uint i = tid.x;
+    if (i >= (uint)_Count) return;
+    float2 p = float2(i % (uint)_Side, i / (uint)_Side) - 0.5 * (_Side - 1);
+    float h = cos(length(p) * 1.10) * (1 - _Phase);
+    _Gems[i] = float4(p.x, h, p.y, 0.5 + 0.5 * h);
+    // 基线保留所有原下标，以后在这一行前增加不同的筛选条件。
+    _Visible.Append(i);
+}

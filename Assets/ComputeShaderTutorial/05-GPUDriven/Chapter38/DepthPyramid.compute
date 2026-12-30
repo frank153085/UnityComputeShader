@@ -1,0 +1,3 @@
+#pragma kernel BuildDepth
+#define BUILD_HIZ
+#include "../DepthCommon.hlsl"

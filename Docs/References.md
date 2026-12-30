@@ -88,7 +88,25 @@
 
 **源码选读**　并排打开 [DrawArgs.cs](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/DrawArgs.cs) 和 [GroupArgs.cs](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/GroupArgs.cs)，搜索 `CopyCount`，标出目标缓冲区和字节偏移。再看 [MinimalCompute 的 2022.3 分支](https://github.com/cinight/MinimalCompute/tree/2022.3) 中的粒子绘制示例，找出粒子数量由哪一步决定，为第 33 章做准备。
 
-## 随后续章节选读
+## 学习第 34–41 章时
+
+| 章节 | 带着什么问题读 | 阅读入口 |
+| --- | --- | --- |
+| [34　全量基线](05-GPUDriven/34-GPU驱动渲染原理.md) | CPU 提供哪些字段，GPU 补上哪个字段？ | [DrawMeshInstancedIndirect 的参数](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Graphics.DrawMeshInstancedIndirect.html)和 [CopyCount 的目标偏移](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/ComputeBuffer.CopyCount.html) |
+| [35　距离剔除](05-GPUDriven/35-距离剔除.md) | 圆周上的点为什么刚好差四个？ | 在 [DistanceCull.compute](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/DistanceCull.compute) 找到半径平方的比较，手算四个坐标轴端点 |
+| [36　视锥剔除](05-GPUDriven/36-视锥剔除.md) | 怎样获得测试相机的六个平面？ | [Unity 的 CalculateFrustumPlanes](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/GeometryUtility.CalculateFrustumPlanes.html)，对照脚本传入 GPU 的法线和常数项 |
+| [37　分级](05-GPUDriven/37-GPULOD选择.md) | 每个列表有多少条记录，每条记录选用什么网格？ | 比较 [ChooseLod.cs](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/ChooseLod.cs) 和 [DrivenCommon.cs](../Assets/ComputeShaderTutorial/05-GPUDriven/DrivenCommon.cs) 的网格、计数和属性绑定 |
+| [38　深度金字塔](05-GPUDriven/38-HiZ深度金字塔.md) | 怎样在不同深度方向保留最远值？ | [Unity 的平台深度差异](https://docs.unity3d.com/2022.3/Documentation/Manual/SL-PlatformDifferences.html)与 [Hi-Z 及非二次幂边界](https://miketuritzin.com/post/hierarchical-depth-buffers/) |
+| [39　遮挡剔除](05-GPUDriven/39-遮挡剔除.md) | 粗查一级时哪些圆片会被多保留？ | 在 [OcclusionCull.compute](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/OcclusionCull.compute) 中追踪投影范围与查询层级，对照 [firstbithigh](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/firstbithigh) |
+| [40　URP 集成](05-GPUDriven/40-URPRendererFeature集成.md) | 按哪个时机拍照才能看到上色结果？ | [URP 14 的 Renderer Feature](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/api/UnityEngine.Rendering.Universal.ScriptableRendererFeature.html)、[事件顺序](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/api/UnityEngine.Rendering.Universal.RenderPassEvent.html)和 [DispatchCompute](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Rendering.CommandBuffer.DispatchCompute.html) |
+| [41　草地](05-GPUDriven/41-GPU草地.md) | 怎样让叶尖摆动，同时让根部固定？ | [GPU Gems 第 7 章](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-7-rendering-countless-blades-waving-grass)，对比 [GrassField.shader](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/GrassField.shader) 中的高度权重 |
+
+## 学习第 42、47 章时
+
+- **[Boids 鸟群](06-Applications/42-Boids鸟群.md)**　先读 [Craig Reynolds 的论文（PDF）](https://www.red3d.com/cwr/papers/1987/SIGGRAPH87.pdf) 中的三条局部规则，再对照 [Sebastian Lague 的计算着色器](https://github.com/SebLague/Boids/blob/master/Assets/Scripts/BoidCompute.compute) 与本工程的 [BoidLab.compute](../Assets/ComputeShaderTutorial/06-Applications/Chapter42/BoidLab.compute)，标出谁在寻找邻居，谁在更新位置。
+- **[GPU 光线追踪](06-Applications/47-GPU光线追踪.md)**　从 [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html) 的球体求交开始，在 [RayLab.compute](../Assets/ComputeShaderTutorial/06-Applications/Chapter47/RayLab.compute) 追踪一条光线。想理解增加样本如何影响像素估计，再看 [PBRT 的采样与积分](https://pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_and_Integration)。
+
+## 开源项目与后续阅读
 
 | 篇 | 资料 | 阅读重点 |
 | --- | --- | --- |

@@ -4,7 +4,7 @@
 
 面向能读懂基本 C#、第一次接触 Compute Shader 的 Unity 开发者。无需先学 ShaderLab、CUDA 或整条渲染管线。学习进度由每篇的自测决定，不设学习时长。
 
-**工程基线**为 Unity 2022.3.62f3、URP 14.0.12。每章至少交付一个可单独打开并播放的 Unity 场景。读者可以直接观察结果，也可以跟随文档从空场景复现。首次阅读按 01 到 33 的顺序，再根据目标选择渲染或模拟方向。调试知识在用到时讲解，第七篇集中深入。
+**工程基线**为 Unity 2022.3.62f3、URP 14.0.12。每章至少交付一个可单独打开并播放的 Unity 场景。读者可以直接观察结果，也可以跟随文档从空场景复现。首次阅读可依次学习第 01–32 章，再从第 34 章继续，或按兴趣直接进入第六篇的独立选修项目。调试知识在用到时讲解，第七篇集中深入。
 
 ## 当前进度与续写入口
 
@@ -15,11 +15,11 @@
 | 3 | 09–16 | GPU 数据管理 | 已完成并验证 |
 | 4 | 17–25 | 线程协作与并行算法 | 已完成并验证 |
 | 5 | 26–33 | GPU 绘制与粒子系统 | 26–32 已完成并验证，33 待编写 |
-| 6 | 34–41 | GPU 剔除、LOD 与草地 | 待编写 |
-| 7 | 42–47 | 独立选修项目 | 待编写 |
+| 6 | 34–41 | GPU 剔除、LOD 与草地 | 已完成并验证 |
+| 7 | 42–47 | 独立选修项目 | 42、47 已完成并验证，43–46 待编写 |
 | 8 | 48–54 | 调试、性能实验与跨平台检查 | 待编写 |
 
-**当前交付**　32 / 54 章。前三篇已完成，第四篇已写到间接调度。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 32 个独立场景。各章末尾记录了验证环境和结果。
+**当前交付**　42 / 54 章。第一至三篇、第五篇已完成。第四篇已写到间接调度，第六篇可选 Boids 鸟群或 GPU 光线追踪。可通过 [Unity 教程入口](../Assets/ComputeShaderTutorial/Editor/TutorialWindow.cs) 打开 42 个独立场景。各章末尾记录了验证环境和结果。
 
 - 第 01 章　[正文](01-Basics/01-初识ComputeShader.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter01/Chapter01.unity) · [练习答案](Exercises/01.md)
 - 第 02 章　[正文](01-Basics/02-ComputeShader的语法结构.md) · [场景](../Assets/ComputeShaderTutorial/01-Basics/Chapter02/Chapter02.unity) · [练习答案](Exercises/02.md)
@@ -53,6 +53,16 @@
 - 第 30 章　[正文](04-GPURendering/30-间接绘制参数.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter30/Chapter30.unity) · [练习答案](Exercises/30.md)
 - 第 31 章　[正文](04-GPURendering/31-DrawMeshInstancedIndirect.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter31/Chapter31.unity) · [练习答案](Exercises/31.md)
 - 第 32 章　[正文](04-GPURendering/32-DispatchIndirect.md) · [场景](../Assets/ComputeShaderTutorial/04-GPURendering/Chapter32/Chapter32.unity) · [练习答案](Exercises/32.md)
+- 第 34 章　[正文](05-GPUDriven/34-GPU驱动渲染原理.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter34/Chapter34.unity) · [练习答案](Exercises/34.md)
+- 第 35 章　[正文](05-GPUDriven/35-距离剔除.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter35/Chapter35.unity) · [练习答案](Exercises/35.md)
+- 第 36 章　[正文](05-GPUDriven/36-视锥剔除.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter36/Chapter36.unity) · [练习答案](Exercises/36.md)
+- 第 37 章　[正文](05-GPUDriven/37-GPULOD选择.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter37/Chapter37.unity) · [练习答案](Exercises/37.md)
+- 第 38 章　[正文](05-GPUDriven/38-HiZ深度金字塔.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter38/Chapter38.unity) · [练习答案](Exercises/38.md)
+- 第 39 章　[正文](05-GPUDriven/39-遮挡剔除.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter39/Chapter39.unity) · [练习答案](Exercises/39.md)
+- 第 40 章　[正文](05-GPUDriven/40-URPRendererFeature集成.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter40/Chapter40.unity) · [练习答案](Exercises/40.md)
+- 第 41 章　[正文](05-GPUDriven/41-GPU草地.md) · [场景](../Assets/ComputeShaderTutorial/05-GPUDriven/Chapter41/Chapter41.unity) · [练习答案](Exercises/41.md)
+- 第 42 章　[正文](06-Applications/42-Boids鸟群.md) · [场景](../Assets/ComputeShaderTutorial/06-Applications/Chapter42/Chapter42.unity) · [练习答案](Exercises/42.md)
+- 第 47 章　[正文](06-Applications/47-GPU光线追踪.md) · [场景](../Assets/ComputeShaderTutorial/06-Applications/Chapter47/Chapter47.unity) · [练习答案](Exercises/47.md)
 
 **第一篇复习**　03–05 章先算有多少组、每个线程在哪，再决定要写什么颜色。06–08 章沿用同一张 257 × 257 的测试图，从逐像素滤镜过渡到多次调度和邻域读取。共用的[纹理与调度代码](../Assets/ComputeShaderTutorial/Common/ComputeLesson.cs)和[界面代码](../Assets/ComputeShaderTutorial/Common/LessonView.cs)放在 `Common/` 中。
 
@@ -62,7 +72,11 @@
 
 **第四篇复习**　26–29 章沿着一个顶点追踪计算、缓冲区和绘制的对应关系。30–32 章对照四字段非索引绘制、五字段网格绘制与三字段计算调度。重点看 [CopyCount 写入的字节偏移](04-GPURendering/30-间接绘制参数.md)和[命中数换算为组数](04-GPURendering/32-DispatchIndirect.md)的区别。
 
-**下一章的衔接**　第 33 章用 GPU 粒子系统串起生成、更新、消亡与绘制。先用固定数量验证粒子状态和渲染位置，再让当前存活数决定调度和绘制规模。可从[第 32 章自测第 3 题](Exercises/32.md)继续。
+**第五篇复习**　用[全量基线](05-GPUDriven/34-GPU驱动渲染原理.md)核对候选、入选和提交数量。先让物体跨过视锥与 LOD 边界，再在[遮挡剔除](05-GPUDriven/39-遮挡剔除.md)中比较开关前后的画面。用[阶段快照](05-GPUDriven/40-URPRendererFeature集成.md)检查先后顺序，用[草地](05-GPUDriven/41-GPU草地.md)区分模型成本与可见数量。
+
+**第六篇选修**　从[双缓冲](02-Buffer/16-Ping-Pong双缓冲.md)进入[鸟群](06-Applications/42-Boids鸟群.md)，对比同一步里读旧状态与写新状态的对象。或从[纹理](01-Basics/06-纹理读取与写入.md)和[缓冲区](02-Buffer/09-初识ComputeBuffer.md)进入[光线追踪](06-Applications/47-GPU光线追踪.md)，追踪一个像素的样本如何累积、何时需要清空。
+
+**后续编写**　第 33 章用 GPU 粒子系统串起生成、更新、消亡与绘制。先用固定数量验证粒子状态和渲染位置，再让当前存活数决定调度和绘制规模。可从[第 32 章自测第 3 题](Exercises/32.md)继续。第 43–46 章的独立选修项目与第七篇尚待编写，保留原章号。
 
 ## 第一篇　Compute Shader 入门
 
@@ -129,14 +143,14 @@
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
-| 34 | GPU 驱动渲染原理 | 搭建可重复的场景，记录全量绘制基线 |
-| 35 | 距离剔除 | 改变阈值，对照剩余实例和距离范围 |
-| 36 | 视锥剔除 | 双相机展示被剔除的实例与判断依据 |
-| 37 | GPU LOD 选择 | 用颜色区分网格层级，检查切换距离 |
-| 38 | Hi-Z 深度金字塔 | 逐级查看深度，检查深度方向和归约规则 |
-| 39 | 遮挡剔除 | 移动遮挡物，与关闭剔除的画面对照 |
-| 40 | URP Renderer Feature 集成 | 观察计算任务插入渲染管线的位置与资源依赖 |
-| 41 | 阶段实践 · GPU 草地 | 切换剔除和 LOD，比较画面、实例数和开销 |
+| 34 | [GPU 驱动渲染原理](05-GPUDriven/34-GPU驱动渲染原理.md) | 切换方阵规模和波形，记录全量绘制基线 |
+| 35 | [距离剔除](05-GPUDriven/35-距离剔除.md) | 移动筛选中心，检查圆周上的晶体能否保留 |
+| 36 | [视锥剔除](05-GPUDriven/36-视锥剔除.md) | 对照俯视图与测试相机，观察跨越视锥边界的包围球 |
+| 37 | [GPU LOD 选择](05-GPUDriven/37-GPULOD选择.md) | 调整分级距离，核对三种网格的实例数和三角形数 |
+| 38 | [Hi-Z 深度金字塔](05-GPUDriven/38-HiZ深度金字塔.md) | 逐级检查深度归约，切换正向和反向深度 |
+| 39 | [遮挡剔除](05-GPUDriven/39-遮挡剔除.md) | 移动遮挡墙，对照剔除前后的画面和提交数量 |
+| 40 | [URP Renderer Feature 集成](05-GPUDriven/40-URPRendererFeature集成.md) | 移动着色时机，对比同一帧的阶段快照和最终纹理 |
+| 41 | [阶段实践 · GPU 草地](05-GPUDriven/41-GPU草地.md) | 切换剔除和 LOD，核算草叶三角形数，观察叶尖随风摆动 |
 
 **自测**　能区分距离、视锥和遮挡剔除的作用，并用参考视图检查漏绘。涉及 URP 资源时使用示例专属配置，保留原工程默认设置。
 
@@ -144,12 +158,12 @@
 
 | 章 | 主题 | 可运行的场景与观察目标 |
 | --- | --- | --- |
-| 42 | Boids 鸟群 | 分别调整分离、对齐、聚集权重，观察邻居搜索 |
+| 42 | [Boids 鸟群](06-Applications/42-Boids鸟群.md) | 单步跟踪 0 号鸟，分别调整分离、对齐和聚集权重 |
 | 43 | 水波模拟 | 点击产生扰动，改变阻尼，观察波传播 |
 | 44 | 布料模拟 | 拖动固定点，观察迭代次数对约束误差的影响 |
 | 45 | SPH 流体模拟 | 显示邻居、密度与压力，跟踪多阶段数据流 |
 | 46 | Marching Cubes | 调节等值面阈值，查看生成的网格与三角形数 |
-| 47 | GPU 光线追踪 | 对照单次采样与累积采样，移动相机后重置累积 |
+| 47 | [GPU 光线追踪](06-Applications/47-GPU光线追踪.md) | 追踪阴影和反射，对比 1、16、64 次采样及相机转动后的重置 |
 
 **自测**　能选一个项目，讲清输入、状态、计算阶段、渲染方式和最容易出错的边界情况。
 

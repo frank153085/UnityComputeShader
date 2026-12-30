@@ -1,0 +1,25 @@
+#pragma kernel TestSpheres
+
+RWStructuredBuffer<float4> _Gems;
+AppendStructuredBuffer<uint> _Visible;
+float4 _Planes[6];
+int _Count, _Side;
+float _Radius;
+
+[numthreads(64, 1, 1)]
+void TestSpheres(uint3 tid : SV_DispatchThreadID)
+{
+    uint i = tid.x;
+    if (i >= (uint)_Count) return;
+    float2 p = float2(i % (uint)_Side, i / (uint)_Side) - 0.5 * (_Side - 1);
+    float3 center = float3(p.x, 0, p.y);
+
+    // 取最小有符号距离。任何一个平面能排除整个球，就不提交它。
+    float nearest = dot(_Planes[0], float4(center, 1));
+    for (int k = 1; k < 6; k++)
+        nearest = min(nearest, dot(_Planes[k], float4(center, 1)));
+
+    _Gems[i] = float4(center, nearest);
+    if (nearest >= -_Radius)
+        _Visible.Append(i);
+}

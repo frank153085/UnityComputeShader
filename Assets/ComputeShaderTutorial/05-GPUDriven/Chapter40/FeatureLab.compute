@@ -1,0 +1,41 @@
+#pragma kernel Generate
+#pragma kernel Colorize
+
+RWTexture2D<float4> _Height;
+Texture2D<float4> _Source;
+RWTexture2D<float4> _Result;
+int _Size, _Palette;
+
+float Hill(float2 p, float2 center, float scale)
+{
+    float2 q = p - center;
+    return exp(-dot(q, q) * scale);
+}
+
+[numthreads(8, 8, 1)]
+void Generate(uint3 id : SV_DispatchThreadID)
+{
+    if (any(id.xy >= (uint)_Size)) return;
+    float2 p = (id.xy + 0.5) / (float)_Size * 2.0 - 1.0;
+    float2 q = p + 0.048 * sin(p.yx * 8.0) + 0.017 * cos(p.xy * 18.0 + p.yx * 9.0);
+    float h = 0.82 * Hill(q, float2(-0.32, 0.24), 5.8)
+            + 0.70 * Hill(q, float2(0.33, -0.24), 7.5)
+            + 0.37 * Hill(q, float2(0.52, 0.55), 32)
+            + 0.32 * Hill(q, float2(-0.56, -0.54), 35);
+    _Height[id.xy] = float4(h, h, h, 1);
+}
+
+[numthreads(8, 8, 1)]
+void Colorize(uint3 id : SV_DispatchThreadID)
+{
+    if (any(id.xy >= (uint)_Size)) return;
+    float h = _Source[id.xy].r;
+    float3 low = _Palette == 0 ? float3(0.008, 0.024, 0.105) : float3(0.029, 0.008, 0.08);
+    float3 mid = _Palette == 0 ? float3(0.02, 0.73, 0.54) : float3(0.84, 0.048, 0.09);
+    float3 high = _Palette == 0 ? float3(1, 0.85, 0.32) : float3(1, 0.78, 0.22);
+    float3 color = lerp(low, mid, smoothstep(0.0, 0.43, h));
+    color = lerp(color, high, smoothstep(0.39, 0.88, h));
+    float band = abs(frac(h * 16.0 + 0.5) - 0.5);
+    float contour = (1.0 - smoothstep(0.012, 0.061, band)) * smoothstep(0.02, 0.06, h);
+    _Result[id.xy] = float4(lerp(color, float3(1, 0.97, 0.79), contour * 0.58), 1);
+}

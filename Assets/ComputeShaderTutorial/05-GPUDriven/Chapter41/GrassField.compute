@@ -1,0 +1,41 @@
+#pragma kernel Scatter
+#pragma kernel SelectGrass
+#include "Hills.hlsl"
+
+RWStructuredBuffer<float4> _Seeds;
+StructuredBuffer<float4> _Roots;
+AppendStructuredBuffer<float4> _Near;
+AppendStructuredBuffer<float4> _Far;
+int _Side, _Count, _UseLod, _CullMode;
+float4 _Planes[6];
+float3 _Eye;
+
+[numthreads(64, 1, 1)]
+void Scatter(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    float2 cell = float2(id.x % (uint)_Side, id.x / (uint)_Side);
+    float3 noise = frac(sin(dot(cell, float2(17.31, 71.27)) + float3(1, 2, 3)) * 5317.32);
+    float2 p = (cell + 0.08 + noise.xy * 0.84) * (24.0 / _Side) - float2(12, 8);
+    _Seeds[id.x] = float4(p.x, TerrainHeight(p), p.y, noise.z);
+}
+
+[numthreads(64, 1, 1)]
+void SelectGrass(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)_Count) return;
+    float4 root = _Roots[id.x];
+    if (_CullMode != 0)
+    {
+        // 球心取草根。给叶高、叶宽和风留出 1 个单位的半径。
+        for (int i = 0; i < 6; i++)
+            if (dot(_Planes[i], float4(root.xyz, 1)) < -1.0) return;
+    }
+    float3 d = root.xyz - _Eye;
+    float d2 = dot(d, d);
+    if (_CullMode == 2 && d2 > 225.0) return;
+    if (_UseLod != 0 && d2 >= 81.0)
+        _Far.Append(root);
+    else
+        _Near.Append(root);
+}

@@ -1,0 +1,66 @@
+#pragma kernel Step
+#pragma kernel Inspect
+
+StructuredBuffer<float4> _Read;  // xy 位置，zw 单位速度
+RWStructuredBuffer<float4> _Write;
+RWStructuredBuffer<int> _Classes;
+int _Count;
+float _Radius, _Personal, _Dt;
+float4 _Weights;
+
+[numthreads(64, 1, 1)]
+void Step(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    float4 self = _Read[i];
+    float2 p = self.xy, v = self.zw;
+    float2 push = 0, velocitySum = 0, offsetSum = 0;
+    int neighbors = 0;
+    for (uint j = 0; j < (uint)_Count; j++)
+    {
+        if (j == i) continue;
+        float4 other = _Read[j];
+        float2 delta = other.xy - p;
+        float d2 = dot(delta, delta);
+        if (d2 > _Radius * _Radius) continue;
+
+        neighbors++;
+        velocitySum += other.zw;
+        offsetSum += delta;
+        if (d2 < _Personal * _Personal)
+            push -= delta / max(d2, 0.01) * (1.0 - sqrt(d2) / _Personal);
+    }
+
+    float2 force = 0;
+    if (neighbors > 0)
+    {
+        float2 align = velocitySum / neighbors - v;
+        float2 gather = offsetSum / neighbors;
+        force = _Weights.x * push + _Weights.y * align + _Weights.z * gather;
+    }
+
+    // 圆形场地的软边界和转向上限不属于三条群体规则。
+    force -= p * max(0.0, length(p) - 3.4);
+    force *= min(1.0, 6.0 / max(length(force), 0.0001));
+    v = normalize(v + force * _Dt);
+    p += v * _Dt;
+    if (length(p) > 4.55)
+    {
+        float2 n = normalize(p);
+        p = n * 4.55;
+        if (dot(v, n) > 0) v = reflect(v, n);
+    }
+    _Write[i] = float4(p, v);
+}
+
+[numthreads(64, 1, 1)]
+void Inspect(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= (uint)_Count) return;
+    float2 delta = _Read[i].xy - _Read[0].xy;
+    float d2 = dot(delta, delta);
+    _Classes[i] = i == 0 ? 3 : d2 < _Personal * _Personal ? 2
+        : d2 <= _Radius * _Radius ? 1 : 0;
+}
