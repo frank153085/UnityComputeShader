@@ -45,6 +45,8 @@
 | [15　GraphicsBuffer 与原始数据访问](Docs/02-Buffer/15-GraphicsBuffer与原始数据访问.md) | 用字节地址改写网格顶点，观察波形 | [Chapter15.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/Chapter15.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/MeshWave.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/MeshWave.compute) |
 | [16　Ping-Pong 双缓冲](Docs/02-Buffer/16-Ping-Pong双缓冲.md) | 单步推进生命游戏，对照当前代与上一代 | [Chapter16.unity](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/Chapter16.unity) | [C#](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.cs) · [HLSL](Assets/ComputeShaderTutorial/02-Buffer/Chapter16/LifeLab.compute) |
 
+**第 14 章补充**　[四种结构化缓冲区怎么选](Docs/02-Buffer/14.1-四种结构化缓冲区的区别.md) 用同一个筛选示例对照 `StructuredBuffer`、`RWStructuredBuffer`、`AppendStructuredBuffer` 和 `ConsumeStructuredBuffer`。
+
 第 13 章在不支持异步回读的设备上仍可试用同步路径。第 15 章还使用[网格预览着色器](Assets/ComputeShaderTutorial/02-Buffer/Chapter15/WavePreview.shader)。第 16 章需支持 `ARGBFloat` 随机写入。各章文末记录了实际验证范围。
 
 ### 第三篇　GPU 并行编程
